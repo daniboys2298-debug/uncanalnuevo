@@ -859,6 +859,106 @@
     .tab-panel{animation:none}
     .head-tab,.bottom-tab,.bottom-tab .tab-ico{transition:none}
   }
+
+  /* ---------- Ventana de detalle del producto ---------- */
+  .card-media,.card h3{cursor:pointer}
+  .detail-backdrop{
+    position:fixed;inset:0;z-index:80;background:rgba(8,18,26,.62);
+    backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+    display:flex;align-items:flex-end;justify-content:center;
+  }
+  .detail-backdrop[hidden]{display:none}
+  @keyframes detailFade{from{opacity:0}to{opacity:1}}
+  @keyframes detailUp{from{transform:translateY(56px);opacity:.4}to{transform:translateY(0);opacity:1}}
+  @keyframes detailPop{from{transform:translateY(18px) scale(.985);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+  .detail-backdrop:not([hidden]){animation:detailFade .22s ease}
+  .detail-panel{
+    position:relative;background:var(--surface);color:var(--ink);
+    width:100%;height:94dvh;max-height:94dvh;
+    border-radius:24px 24px 0 0;box-shadow:0 -12px 48px rgba(0,30,50,.4);
+    display:flex;flex-direction:column;overflow:hidden;
+    animation:detailUp .32s cubic-bezier(.22,.9,.3,1);
+  }
+  .detail-backdrop.closing{opacity:0;transition:opacity .2s ease}
+  .detail-backdrop.closing .detail-panel{transform:translateY(40px);transition:transform .2s ease}
+  .detail-handle{
+    position:absolute;top:9px;left:50%;transform:translateX(-50%);z-index:3;
+    width:46px;height:5px;border-radius:999px;background:color-mix(in srgb, var(--ink) 28%, transparent);
+    pointer-events:none;
+  }
+  .detail-close{
+    position:absolute;top:14px;right:14px;z-index:4;
+    width:44px;height:44px;border-radius:50%;border:1px solid var(--line);
+    background:var(--surface);color:var(--ink);cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 16px rgba(16,19,26,.18);
+  }
+  .detail-close:hover{background:var(--surface-2)}
+  .detail-close svg{width:20px;height:20px}
+  .detail-scroll{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:26px 18px 20px}
+  .detail-media{
+    position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;
+    overflow:hidden;margin-bottom:18px;
+  }
+  .detail-media img{width:100%;height:300px;object-fit:contain;display:block;padding:14px}
+  .detail-media .off-badge-media{top:12px;left:12px;font-size:15px;padding:7px 12px}
+  .detail-store-row{margin-bottom:10px}
+  .detail-name{font-size:clamp(24px,5.4vw,32px);line-height:1.18;margin:0 0 14px;font-weight:800;letter-spacing:-.3px}
+  .detail-price-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .detail-was{
+    color:var(--was-red);text-decoration:line-through;text-decoration-thickness:3px;
+    font-size:clamp(26px,6vw,34px);font-weight:800;line-height:1.1;white-space:nowrap;
+  }
+  .detail-now{font-size:clamp(38px,9vw,52px);font-weight:800;line-height:1.05;letter-spacing:-.8px;white-space:nowrap}
+  .detail-off{color:var(--ml-green);font-weight:800;font-size:clamp(19px,4.6vw,24px);white-space:nowrap}
+  .detail-save{color:var(--ml-green);font-weight:800;font-size:19px;margin:8px 0 0}
+  .detail-note{color:var(--ink-3);font-size:14.5px;margin:10px 0 0;max-width:56ch}
+  .detail-specs-title{
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:27px;line-height:1.05;
+    margin:26px 0 12px;letter-spacing:.2px;
+  }
+  .detail-specs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:9px}
+  .detail-specs li{
+    display:flex;align-items:flex-start;gap:11px;
+    background:linear-gradient(135deg, rgba(0,180,255,.10), rgba(0,255,200,.08));
+    border:1px solid color-mix(in srgb, #0096c7 22%, transparent);
+    border-radius:13px;padding:12px 15px;font-size:16.5px;line-height:1.4;color:var(--ink-2);
+  }
+  .detail-specs .spec-ico{font-size:20px;line-height:1.3;flex:0 0 auto}
+  .detail-specs strong{color:var(--ink)}
+  .detail-ad{margin-top:22px;min-height:292px;padding:14px 10px}
+  .detail-ad .ad-label{margin-bottom:8px}
+  .detail-ad-slot{display:flex;align-items:center;justify-content:center;min-height:250px;width:100%}
+  .detail-actions{
+    flex:0 0 auto;display:flex;flex-direction:column;gap:10px;
+    padding:14px 18px calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    background:var(--surface);border-top:1px solid var(--line);
+    box-shadow:0 -8px 28px rgba(16,19,26,.10);
+  }
+  .detail-actions .btn{width:100%;padding:15px 20px;font-size:17.5px;border-radius:14px}
+  .detail-go{font-weight:800;box-shadow:0 10px 26px rgba(217,45,32,.32)}
+  .detail-back{font-weight:700;color:var(--ink-2)}
+  .detail-back:hover{background:var(--surface-2);color:var(--ink)}
+  @media (min-width:861px){
+    .detail-backdrop{align-items:center;padding:24px}
+    .detail-panel{
+      width:min(900px,100%);height:auto;max-height:92dvh;border-radius:24px;
+      animation:detailPop .28s cubic-bezier(.22,.9,.3,1);
+    }
+    .detail-handle{display:none}
+    .detail-scroll{padding:30px 34px 26px}
+    .detail-top{display:grid;grid-template-columns:360px minmax(0,1fr);gap:28px;align-items:start}
+    .detail-media{margin-bottom:0}
+    .detail-media img{height:340px}
+    .detail-specs{grid-template-columns:1fr 1fr}
+    .detail-actions{flex-direction:row;padding:16px 34px 20px}
+    .detail-actions .detail-go{flex:1.5 1 0}
+    .detail-actions .detail-back{flex:1 1 0}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .detail-backdrop:not([hidden]),.detail-panel{animation:none}
+    .detail-backdrop.closing,.detail-backdrop.closing .detail-panel{transition:none}
+  }
 </style>
 </head>
 <body data-tab="ofertas">
@@ -1046,12 +1146,12 @@
             <div class="card-store"><span class="store"><span class="mono">S</span>Soriana</span></div>
             <ul class="specs">
               <li><span class="spec-ico" aria-hidden="true">🖥️</span><strong>Pantalla:</strong> 6.5&quot; HD+ LCD</li>
-              <li title="Memoria: 4 GB RAM / 64 GB, microSD hasta 1 TB"><span class="spec-ico" aria-hidden="true">💾</span><strong>Memoria:</strong> 4 GB RAM / 64 GB</li>
+              <li><span class="spec-ico" aria-hidden="true">💾</span><strong>Memoria:</strong> 4 GB RAM / 64 GB, microSD hasta 1 TB</li>
               <li><span class="spec-ico" aria-hidden="true">📷</span><strong>Cámaras:</strong> 50+2 MP, frontal 5 MP</li>
               <li><span class="spec-ico" aria-hidden="true">🔋</span><strong>Batería:</strong> 5,000 mAh</li>
               <li><span class="spec-ico" aria-hidden="true">📶</span><strong>Red:</strong> 4G, desbloqueado</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.soriana.com/samsung-galaxy-a04-6.5-pulg-64gb-verde-desbloqueado/11676885.html" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.soriana.com/samsung-galaxy-a04-6.5-pulg-64gb-verde-desbloqueado/11676885.html" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="soriana" data-category="celulares" data-price="990.00" data-off="84" data-save="5109.00">
@@ -1069,7 +1169,7 @@
               <li><span class="spec-ico" aria-hidden="true">🔋</span><strong>Batería:</strong> 5,000 mAh, carga 18W</li>
               <li><span class="spec-ico" aria-hidden="true">📶</span><strong>Red:</strong> 4G con NFC, desbloqueado</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.soriana.com/motorola-g42-6.4-pulg-128-gb-rosa-desbloqueado/11677079.html" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.soriana.com/motorola-g42-6.4-pulg-128-gb-rosa-desbloqueado/11677079.html" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="soriana" data-category="celulares" data-price="990.00" data-off="81" data-save="4185.00">
@@ -1087,7 +1187,7 @@
               <li><span class="spec-ico" aria-hidden="true">🔋</span><strong>Batería:</strong> 5,000 mAh, carga 15W</li>
               <li><span class="spec-ico" aria-hidden="true">📶</span><strong>Red:</strong> 4G, desbloqueado</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.soriana.com/motorola-g22-6.5-pulg-128gb-negro-desbloqueado/11659304.html" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.soriana.com/motorola-g22-6.5-pulg-128gb-negro-desbloqueado/11659304.html" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="soriana" data-category="celulares" data-price="1990.00" data-off="67" data-save="4000.00">
@@ -1105,7 +1205,7 @@
               <li><span class="spec-ico" aria-hidden="true">🔋</span><strong>Batería:</strong> 5,000 mAh, carga 25W</li>
               <li><span class="spec-ico" aria-hidden="true">📶</span><strong>Red:</strong> 4G, desbloqueado</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.soriana.com/samsung-galaxy-a24-6.5pulg-128gb-negro-desbloqueado/11701480.html" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.soriana.com/samsung-galaxy-a24-6.5pulg-128gb-negro-desbloqueado/11701480.html" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
 
@@ -1136,7 +1236,7 @@
               <li><span class="spec-ico" aria-hidden="true">🔋</span><strong>Batería:</strong> 5,000 mAh, carga 25W</li>
               <li><span class="spec-ico" aria-hidden="true">📶</span><strong>Red:</strong> 5G, IP67, desbloqueado</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.soriana.com/samsung-galaxy-a34-5g-6.6-pulg-128gb-negro-desbloqueado/11697489.html" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.soriana.com/samsung-galaxy-a34-5g-6.6-pulg-128gb-negro-desbloqueado/11697489.html" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="soriana" data-category="celulares" data-price="2990.00" data-off="57" data-save="4000.00">
@@ -1154,7 +1254,7 @@
               <li><span class="spec-ico" aria-hidden="true">🔋</span><strong>Batería:</strong> 5,000 mAh, carga 25W</li>
               <li><span class="spec-ico" aria-hidden="true">📶</span><strong>Red:</strong> 5G, IP67, desbloqueado</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.soriana.com/samsung-galaxy-a35-5g-6128gb-negro/11799689.html" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.soriana.com/samsung-galaxy-a35-5g-6128gb-negro/11799689.html" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="celulares" data-price="400.00" data-off="80" data-save="1599.00">
@@ -1165,14 +1265,14 @@
             <h3>ZTE Blade A54 128GB AT&amp;T</h3>
             <div class="card-store"><span class="store"><span class="mono">E</span>Elektra</span></div>
             <ul class="specs">
-              <li title="Pantalla: 6.6&quot; IPS HD+ (1612×720) 90 Hz"><span class="spec-ico" aria-hidden="true">🖥️</span><strong>Pantalla:</strong> 6.6&quot; IPS HD+ 90 Hz</li>
+              <li><span class="spec-ico" aria-hidden="true">🖥️</span><strong>Pantalla:</strong> 6.6&quot; IPS HD+ (1612×720) 90 Hz</li>
               <li><span class="spec-ico" aria-hidden="true">💾</span><strong>Memoria:</strong> 4 GB RAM + 128 GB</li>
               <li><span class="spec-ico" aria-hidden="true">⚙️</span><strong>Procesador:</strong> Unisoc SC9863A</li>
               <li><span class="spec-ico" aria-hidden="true">📸</span><strong>Cámaras:</strong> 13 MP + sensor de profundidad</li>
               <li><span class="spec-ico" aria-hidden="true">🔋</span><strong>Batería:</strong> 5,000 mAh, carga 10 W</li>
               <li><span class="spec-ico" aria-hidden="true">📶</span><strong>Red:</strong> 4G, AT&amp;T, color morado</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/zte-blade-a54-128gb-att-morado--31059399/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/zte-blade-a54-128gb-att-morado--31059399/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="celulares" data-price="540.00" data-off="80" data-save="2159.00">
@@ -1183,14 +1283,14 @@
             <h3>Galaxy A04e 32GB AT&amp;T</h3>
             <div class="card-store"><span class="store"><span class="mono">E</span>Elektra</span></div>
             <ul class="specs">
-              <li title="Pantalla: 6.5&quot; PLS LCD HD+ (720×1600)"><span class="spec-ico" aria-hidden="true">🖥️</span><strong>Pantalla:</strong> 6.5&quot; PLS LCD HD+</li>
+              <li><span class="spec-ico" aria-hidden="true">🖥️</span><strong>Pantalla:</strong> 6.5&quot; PLS LCD HD+ (720×1600)</li>
               <li><span class="spec-ico" aria-hidden="true">💾</span><strong>Memoria:</strong> 3 GB RAM + 32 GB</li>
               <li><span class="spec-ico" aria-hidden="true">⚙️</span><strong>Procesador:</strong> MediaTek Helio P35</li>
               <li><span class="spec-ico" aria-hidden="true">📸</span><strong>Cámaras:</strong> 13 + 2 MP, selfie 5 MP</li>
               <li><span class="spec-ico" aria-hidden="true">🔋</span><strong>Batería:</strong> 5,000 mAh</li>
               <li><span class="spec-ico" aria-hidden="true">📶</span><strong>Red:</strong> 4G, AT&amp;T, color negro</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/samsung-galaxy-a04e-32gb-att-negro--31057603/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/samsung-galaxy-a04e-32gb-att-negro--31057603/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
 
@@ -1214,14 +1314,14 @@
             <h3>Moto G24 128GB Libre</h3>
             <div class="card-store"><span class="store"><span class="mono">E</span>Elektra</span></div>
             <ul class="specs">
-              <li title="Pantalla: 6.56&quot; IPS HD+ (720×1612) 90 Hz"><span class="spec-ico" aria-hidden="true">🖥️</span><strong>Pantalla:</strong> 6.56&quot; IPS HD+ 90 Hz</li>
-              <li title="Memoria: 128 GB de almacenamiento"><span class="spec-ico" aria-hidden="true">💾</span><strong>Memoria:</strong> 128 GB</li>
+              <li><span class="spec-ico" aria-hidden="true">🖥️</span><strong>Pantalla:</strong> 6.56&quot; IPS HD+ (720×1612) 90 Hz</li>
+              <li><span class="spec-ico" aria-hidden="true">💾</span><strong>Memoria:</strong> 128 GB de almacenamiento</li>
               <li><span class="spec-ico" aria-hidden="true">⚙️</span><strong>Procesador:</strong> MediaTek Helio G85</li>
               <li><span class="spec-ico" aria-hidden="true">📸</span><strong>Cámaras:</strong> 50 + 2 MP macro, selfie 8 MP</li>
               <li><span class="spec-ico" aria-hidden="true">🔋</span><strong>Batería:</strong> 5,000 mAh, carga rápida 15 W</li>
               <li><span class="spec-ico" aria-hidden="true">📶</span><strong>Red:</strong> 4G, libre, color gris</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/motorola-moto-g24-128gb-libre-gris-31059509/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/motorola-moto-g24-128gb-libre-gris-31059509/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="celulares" data-price="800.00" data-off="80" data-save="3199.00">
@@ -1232,14 +1332,14 @@
             <h3>Oppo A40 256GB</h3>
             <div class="card-store"><span class="store"><span class="mono">E</span>Elektra</span></div>
             <ul class="specs">
-              <li title="Pantalla: 6.67&quot; LCD HD+ (1604×720) 90 Hz"><span class="spec-ico" aria-hidden="true">🖥️</span><strong>Pantalla:</strong> 6.67&quot; LCD HD+ 90 Hz</li>
+              <li><span class="spec-ico" aria-hidden="true">🖥️</span><strong>Pantalla:</strong> 6.67&quot; LCD HD+ (1604×720) 90 Hz</li>
               <li><span class="spec-ico" aria-hidden="true">💾</span><strong>Memoria:</strong> 4 GB RAM + 256 GB</li>
               <li><span class="spec-ico" aria-hidden="true">⚙️</span><strong>Procesador:</strong> Snapdragon 6s 4G Gen 1</li>
               <li><span class="spec-ico" aria-hidden="true">📸</span><strong>Cámaras:</strong> 50 MP, selfie 5 MP</li>
               <li><span class="spec-ico" aria-hidden="true">🔋</span><strong>Batería:</strong> 5,100 mAh, carga rápida SUPERVOOC 45 W</li>
               <li><span class="spec-ico" aria-hidden="true">📶</span><strong>Red:</strong> 4G, color café</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/oppo-a40-256gb-att-cafe-31060893/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/oppo-a40-256gb-att-cafe-31060893/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="celulares" data-price="860.00" data-off="80" data-save="3439.00">
@@ -1250,14 +1350,14 @@
             <h3>Moto G13 128GB AT&amp;T</h3>
             <div class="card-store"><span class="store"><span class="mono">E</span>Elektra</span></div>
             <ul class="specs">
-              <li title="Pantalla: 6.5&quot; IPS HD+ (720×1600) 90 Hz"><span class="spec-ico" aria-hidden="true">🖥️</span><strong>Pantalla:</strong> 6.5&quot; IPS HD+ 90 Hz</li>
+              <li><span class="spec-ico" aria-hidden="true">🖥️</span><strong>Pantalla:</strong> 6.5&quot; IPS HD+ (720×1600) 90 Hz</li>
               <li><span class="spec-ico" aria-hidden="true">💾</span><strong>Memoria:</strong> 4 GB RAM + 128 GB</li>
               <li><span class="spec-ico" aria-hidden="true">⚙️</span><strong>Procesador:</strong> MediaTek Helio G85</li>
               <li><span class="spec-ico" aria-hidden="true">📸</span><strong>Cámaras:</strong> 50 + 2 + 2 MP, selfie 8 MP</li>
               <li><span class="spec-ico" aria-hidden="true">🔋</span><strong>Batería:</strong> 5,000 mAh, carga rápida 20 W</li>
               <li><span class="spec-ico" aria-hidden="true">📶</span><strong>Red:</strong> 4G, AT&amp;T, color gris</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/motorola-moto-g13-128gb-att-gris--31057246/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/motorola-moto-g13-128gb-att-gris--31057246/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="celulares" data-price="920.00" data-off="80" data-save="3579.00">
@@ -1268,14 +1368,14 @@
             <h3>vivo Y18 128GB</h3>
             <div class="card-store"><span class="store"><span class="mono">E</span>Elektra</span></div>
             <ul class="specs">
-              <li title="Pantalla: 6.56&quot; IPS HD+ (720×1612) 90 Hz"><span class="spec-ico" aria-hidden="true">🖥️</span><strong>Pantalla:</strong> 6.56&quot; IPS HD+ 90 Hz</li>
+              <li><span class="spec-ico" aria-hidden="true">🖥️</span><strong>Pantalla:</strong> 6.56&quot; IPS HD+ (720×1612) 90 Hz</li>
               <li><span class="spec-ico" aria-hidden="true">💾</span><strong>Memoria:</strong> 6 GB RAM + 128 GB</li>
               <li><span class="spec-ico" aria-hidden="true">⚙️</span><strong>Procesador:</strong> MediaTek Helio G85</li>
               <li><span class="spec-ico" aria-hidden="true">📸</span><strong>Cámaras:</strong> 50 + 0.08 MP, selfie 8 MP</li>
               <li><span class="spec-ico" aria-hidden="true">🔋</span><strong>Batería:</strong> 5,000 mAh, carga rápida 15 W</li>
               <li><span class="spec-ico" aria-hidden="true">📶</span><strong>Red:</strong> 4G, color azul</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/vivo-y18-128gb-libre-azul-31060572/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/vivo-y18-128gb-libre-azul-31060572/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
 
@@ -1299,14 +1399,14 @@
             <h3>Xiaomi Redmi 15C 128GB Libre</h3>
             <div class="card-store"><span class="store"><span class="mono">E</span>Elektra</span></div>
             <ul class="specs">
-              <li title="Pantalla: 6.9&quot; LCD HD+ (1600×720) 120 Hz"><span class="spec-ico" aria-hidden="true">🖥️</span><strong>Pantalla:</strong> 6.9&quot; LCD HD+ 120 Hz</li>
+              <li><span class="spec-ico" aria-hidden="true">🖥️</span><strong>Pantalla:</strong> 6.9&quot; LCD HD+ (1600×720) 120 Hz</li>
               <li><span class="spec-ico" aria-hidden="true">💾</span><strong>Memoria:</strong> 4 GB RAM + 128 GB</li>
               <li><span class="spec-ico" aria-hidden="true">⚙️</span><strong>Procesador:</strong> MediaTek Helio G81-Ultra</li>
               <li><span class="spec-ico" aria-hidden="true">📸</span><strong>Cámaras:</strong> 50 MP + lente auxiliar, selfie 8 MP</li>
               <li><span class="spec-ico" aria-hidden="true">🔋</span><strong>Batería:</strong> 6,000 mAh, carga rápida 33 W</li>
               <li><span class="spec-ico" aria-hidden="true">📶</span><strong>Red:</strong> 4G, libre, color verde menta</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/xiaomi-redmi-15c-128gb-libre-verde-31062897/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/xiaomi-redmi-15c-128gb-libre-verde-31062897/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="celulares" data-price="1000.00" data-off="80" data-save="3999.00">
@@ -1317,14 +1417,14 @@
             <h3>Galaxy A14 128GB AT&amp;T</h3>
             <div class="card-store"><span class="store"><span class="mono">E</span>Elektra</span></div>
             <ul class="specs">
-              <li title="Pantalla: 6.6&quot; PLS LCD Full HD+ (1080×2408) 60 Hz"><span class="spec-ico" aria-hidden="true">🖥️</span><strong>Pantalla:</strong> 6.6&quot; PLS LCD Full HD+ 60 Hz</li>
+              <li><span class="spec-ico" aria-hidden="true">🖥️</span><strong>Pantalla:</strong> 6.6&quot; PLS LCD Full HD+ (1080×2408) 60 Hz</li>
               <li><span class="spec-ico" aria-hidden="true">💾</span><strong>Memoria:</strong> 4 GB RAM + 128 GB</li>
               <li><span class="spec-ico" aria-hidden="true">⚙️</span><strong>Procesador:</strong> MediaTek Helio G80</li>
               <li><span class="spec-ico" aria-hidden="true">📸</span><strong>Cámaras:</strong> 50 + 5 MP ultra gran angular + 2 MP macro, selfie 13 MP</li>
               <li><span class="spec-ico" aria-hidden="true">🔋</span><strong>Batería:</strong> 5,000 mAh</li>
               <li><span class="spec-ico" aria-hidden="true">📶</span><strong>Red:</strong> 4G, AT&amp;T, color verde</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/samsung-galaxy-a14-4g-128gb-att-verde--31057247/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/samsung-galaxy-a14-4g-128gb-att-verde--31057247/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="celulares" data-price="1000.00" data-off="80" data-save="3999.00">
@@ -1335,14 +1435,14 @@
             <h3>Moto G55 256GB AT&amp;T</h3>
             <div class="card-store"><span class="store"><span class="mono">E</span>Elektra</span></div>
             <ul class="specs">
-              <li title="Pantalla: 6.49&quot; LCD Full HD+ (1080×2400) 120 Hz"><span class="spec-ico" aria-hidden="true">🖥️</span><strong>Pantalla:</strong> 6.49&quot; LCD Full HD+ 120 Hz</li>
+              <li><span class="spec-ico" aria-hidden="true">🖥️</span><strong>Pantalla:</strong> 6.49&quot; LCD Full HD+ (1080×2400) 120 Hz</li>
               <li><span class="spec-ico" aria-hidden="true">💾</span><strong>Memoria:</strong> 8 GB RAM + 256 GB</li>
               <li><span class="spec-ico" aria-hidden="true">⚙️</span><strong>Procesador:</strong> MediaTek Dimensity 7025</li>
               <li><span class="spec-ico" aria-hidden="true">📸</span><strong>Cámaras:</strong> 50 MP con OIS + 8 MP ultra gran angular, selfie 16 MP</li>
               <li><span class="spec-ico" aria-hidden="true">🔋</span><strong>Batería:</strong> 5,000 mAh, carga rápida TurboPower 33 W</li>
               <li><span class="spec-ico" aria-hidden="true">📶</span><strong>Red:</strong> 5G, AT&amp;T, color negro · NFC</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/motorola-moto-g55-256gb-at-t-negro-31061622/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/motorola-moto-g55-256gb-at-t-negro-31061622/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="celulares" data-price="1000.00" data-off="80" data-save="3999.00">
@@ -1353,14 +1453,14 @@
             <h3>Moto G54 128GB AT&amp;T</h3>
             <div class="card-store"><span class="store"><span class="mono">E</span>Elektra</span></div>
             <ul class="specs">
-              <li title="Pantalla: 6.5&quot; IPS Full HD+ (1080×2400) 120 Hz"><span class="spec-ico" aria-hidden="true">🖥️</span><strong>Pantalla:</strong> 6.5&quot; IPS Full HD+ 120 Hz</li>
+              <li><span class="spec-ico" aria-hidden="true">🖥️</span><strong>Pantalla:</strong> 6.5&quot; IPS Full HD+ (1080×2400) 120 Hz</li>
               <li><span class="spec-ico" aria-hidden="true">💾</span><strong>Memoria:</strong> 8 GB RAM + 128 GB</li>
               <li><span class="spec-ico" aria-hidden="true">⚙️</span><strong>Procesador:</strong> MediaTek Dimensity 7020</li>
               <li><span class="spec-ico" aria-hidden="true">📸</span><strong>Cámaras:</strong> 50 MP con OIS + 2 MP macro, selfie 16 MP</li>
               <li><span class="spec-ico" aria-hidden="true">🔋</span><strong>Batería:</strong> 5,000 mAh, carga rápida TurboPower</li>
               <li><span class="spec-ico" aria-hidden="true">📶</span><strong>Red:</strong> 5G, AT&amp;T, color verde</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/motorola-moto-g54-128gb-att-verde--31059073/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/motorola-moto-g54-128gb-att-verde--31059073/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
 
@@ -1384,14 +1484,14 @@
             <h3>Xiaomi Redmi 13 256GB AT&amp;T</h3>
             <div class="card-store"><span class="store"><span class="mono">E</span>Elektra</span></div>
             <ul class="specs">
-              <li title="Pantalla: 6.79&quot; IPS Full HD+ (1080×2460) 90 Hz"><span class="spec-ico" aria-hidden="true">🖥️</span><strong>Pantalla:</strong> 6.79&quot; IPS Full HD+ 90 Hz</li>
+              <li><span class="spec-ico" aria-hidden="true">🖥️</span><strong>Pantalla:</strong> 6.79&quot; IPS Full HD+ (1080×2460) 90 Hz</li>
               <li><span class="spec-ico" aria-hidden="true">💾</span><strong>Memoria:</strong> 8 GB RAM + 256 GB</li>
               <li><span class="spec-ico" aria-hidden="true">⚙️</span><strong>Procesador:</strong> MediaTek Helio G91-Ultra</li>
               <li><span class="spec-ico" aria-hidden="true">📸</span><strong>Cámaras:</strong> 108 + 2 MP macro, selfie 13 MP</li>
               <li><span class="spec-ico" aria-hidden="true">🔋</span><strong>Batería:</strong> 5,030 mAh, carga rápida 33 W</li>
               <li><span class="spec-ico" aria-hidden="true">📶</span><strong>Red:</strong> 4G, AT&amp;T, color azul</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/xiaomi-redmi-13-256gb-at-t-azul-31060582/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/xiaomi-redmi-13-256gb-at-t-azul-31060582/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="celulares" data-price="800.00" data-off="80" data-save="3199.00">
@@ -1402,14 +1502,14 @@
             <h3>Oppo A38 128GB AT&amp;T</h3>
             <div class="card-store"><span class="store"><span class="mono">E</span>Elektra</span></div>
             <ul class="specs">
-              <li title="Pantalla: 6.56&quot; LCD HD+ (1612×720) 90 Hz"><span class="spec-ico" aria-hidden="true">🖥️</span><strong>Pantalla:</strong> 6.56&quot; LCD HD+ 90 Hz</li>
+              <li><span class="spec-ico" aria-hidden="true">🖥️</span><strong>Pantalla:</strong> 6.56&quot; LCD HD+ (1612×720) 90 Hz</li>
               <li><span class="spec-ico" aria-hidden="true">💾</span><strong>Memoria:</strong> 4 GB RAM + 128 GB</li>
               <li><span class="spec-ico" aria-hidden="true">⚙️</span><strong>Procesador:</strong> MediaTek Helio G85</li>
               <li><span class="spec-ico" aria-hidden="true">📸</span><strong>Cámaras:</strong> 50 + 2 MP profundidad, selfie 5 MP</li>
               <li><span class="spec-ico" aria-hidden="true">🔋</span><strong>Batería:</strong> 5,000 mAh, carga rápida SUPERVOOC 33 W</li>
               <li><span class="spec-ico" aria-hidden="true">📶</span><strong>Red:</strong> 4G, AT&amp;T, color negro</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/oppo-a38-128gb-att-negro--31058765/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/oppo-a38-128gb-att-negro--31058765/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="celulares" data-price="1050.00" data-off="70" data-save="2449.00">
@@ -1420,14 +1520,14 @@
             <h3>Xiaomi Redmi 14C 128GB AT&amp;T</h3>
             <div class="card-store"><span class="store"><span class="mono">E</span>Elektra</span></div>
             <ul class="specs">
-              <li title="Pantalla: 6.88&quot; IPS HD+ (1640×720) 120 Hz"><span class="spec-ico" aria-hidden="true">🖥️</span><strong>Pantalla:</strong> 6.88&quot; IPS HD+ 120 Hz</li>
+              <li><span class="spec-ico" aria-hidden="true">🖥️</span><strong>Pantalla:</strong> 6.88&quot; IPS HD+ (1640×720) 120 Hz</li>
               <li><span class="spec-ico" aria-hidden="true">💾</span><strong>Memoria:</strong> 4 GB RAM + 128 GB</li>
               <li><span class="spec-ico" aria-hidden="true">⚙️</span><strong>Procesador:</strong> MediaTek Helio G81-Ultra</li>
               <li><span class="spec-ico" aria-hidden="true">📸</span><strong>Cámaras:</strong> 50 MP + lente auxiliar, selfie 13 MP</li>
               <li><span class="spec-ico" aria-hidden="true">🔋</span><strong>Batería:</strong> 5,160 mAh, carga rápida 18 W</li>
               <li><span class="spec-ico" aria-hidden="true">📶</span><strong>Red:</strong> 4G, AT&amp;T, color negro</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/xiaomi-redmi-14c-128gb-at-t-negro-31061581/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/xiaomi-redmi-14c-128gb-at-t-negro-31061581/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="celulares" data-price="1200.00" data-off="80" data-save="4799.00">
@@ -1438,14 +1538,14 @@
             <h3>Honor X7b 256GB AT&amp;T</h3>
             <div class="card-store"><span class="store"><span class="mono">E</span>Elektra</span></div>
             <ul class="specs">
-              <li title="Pantalla: 6.8&quot; TFT LCD Full HD+ (1080×2412) 90 Hz"><span class="spec-ico" aria-hidden="true">🖥️</span><strong>Pantalla:</strong> 6.8&quot; TFT LCD Full HD+ 90 Hz</li>
+              <li><span class="spec-ico" aria-hidden="true">🖥️</span><strong>Pantalla:</strong> 6.8&quot; TFT LCD Full HD+ (1080×2412) 90 Hz</li>
               <li><span class="spec-ico" aria-hidden="true">💾</span><strong>Memoria:</strong> 8 GB RAM + 256 GB</li>
               <li><span class="spec-ico" aria-hidden="true">⚙️</span><strong>Procesador:</strong> Snapdragon 680</li>
               <li><span class="spec-ico" aria-hidden="true">📸</span><strong>Cámaras:</strong> 108 + 5 MP ultra gran angular + 2 MP, selfie 8 MP</li>
               <li><span class="spec-ico" aria-hidden="true">🔋</span><strong>Batería:</strong> 5,330 mAh, carga rápida SuperCharge 35 W</li>
               <li><span class="spec-ico" aria-hidden="true">📶</span><strong>Red:</strong> 4G, AT&amp;T, color plata</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/honor-x7b-256gb-att-plata--31059506/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/honor-x7b-256gb-att-plata--31059506/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
 
@@ -1469,14 +1569,14 @@
             <h3>Oppo A58 256GB AT&amp;T + audífonos</h3>
             <div class="card-store"><span class="store"><span class="mono">E</span>Elektra</span></div>
             <ul class="specs">
-              <li title="Pantalla: 6.72&quot; LCD Full HD+ (2400×1080)"><span class="spec-ico" aria-hidden="true">🖥️</span><strong>Pantalla:</strong> 6.72&quot; LCD Full HD+</li>
+              <li><span class="spec-ico" aria-hidden="true">🖥️</span><strong>Pantalla:</strong> 6.72&quot; LCD Full HD+ (2400×1080)</li>
               <li><span class="spec-ico" aria-hidden="true">💾</span><strong>Memoria:</strong> 8 GB RAM + 256 GB</li>
               <li><span class="spec-ico" aria-hidden="true">⚙️</span><strong>Procesador:</strong> MediaTek Helio G85</li>
               <li><span class="spec-ico" aria-hidden="true">📸</span><strong>Cámaras:</strong> 50 + 2 MP, selfie 8 MP</li>
               <li><span class="spec-ico" aria-hidden="true">🔋</span><strong>Batería:</strong> 5,000 mAh, carga rápida SUPERVOOC 33 W</li>
               <li><span class="spec-ico" aria-hidden="true">📶</span><strong>Red:</strong> 4G, AT&amp;T, color negro · incluye audífonos</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/oppo-a58-256gb-att-negro-mas-audifonos-31059995-1300009055/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/oppo-a58-256gb-att-negro-mas-audifonos-31059995-1300009055/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="celulares" data-price="1350.00" data-off="70" data-save="3149.00">
@@ -1487,14 +1587,14 @@
             <h3>Realme C61 256GB Libre</h3>
             <div class="card-store"><span class="store"><span class="mono">E</span>Elektra</span></div>
             <ul class="specs">
-              <li title="Pantalla: 6.74&quot; LCD HD+ (1600×720) 90 Hz"><span class="spec-ico" aria-hidden="true">🖥️</span><strong>Pantalla:</strong> 6.74&quot; LCD HD+ 90 Hz</li>
+              <li><span class="spec-ico" aria-hidden="true">🖥️</span><strong>Pantalla:</strong> 6.74&quot; LCD HD+ (1600×720) 90 Hz</li>
               <li><span class="spec-ico" aria-hidden="true">💾</span><strong>Memoria:</strong> 4 GB RAM + 256 GB</li>
               <li><span class="spec-ico" aria-hidden="true">⚙️</span><strong>Procesador:</strong> Unisoc T612</li>
               <li><span class="spec-ico" aria-hidden="true">📸</span><strong>Cámaras:</strong> 50 MP, selfie 5 MP</li>
               <li><span class="spec-ico" aria-hidden="true">🔋</span><strong>Batería:</strong> 5,000 mAh, carga rápida 15 W</li>
               <li><span class="spec-ico" aria-hidden="true">📶</span><strong>Red:</strong> 4G, libre, color verde · IP54</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/realme-c61-256gb-libre-verde-31062215/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/realme-c61-256gb-libre-verde-31062215/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="celulares" data-price="1360.00" data-off="80" data-save="5439.00">
@@ -1512,7 +1612,7 @@
               <li><span class="spec-ico" aria-hidden="true">🔋</span><strong>Batería:</strong> 5,000 mAh, carga rápida 33 W</li>
               <li><span class="spec-ico" aria-hidden="true">📶</span><strong>Red:</strong> 4G, AT&amp;T, color azul</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/xiaomi-redmi-note-13-256gb-att-azul--31059568/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/xiaomi-redmi-note-13-256gb-att-azul--31059568/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="celulares" data-price="1400.00" data-off="80" data-save="5599.00">
@@ -1524,13 +1624,13 @@
             <div class="card-store"><span class="store"><span class="mono">E</span>Elektra</span></div>
             <ul class="specs">
               <li><span class="spec-ico" aria-hidden="true">🖥️</span><strong>Pantalla:</strong> 6.6&quot; Super AMOLED Full HD+ 120 Hz</li>
-              <li title="Memoria: 128 GB de almacenamiento"><span class="spec-ico" aria-hidden="true">💾</span><strong>Memoria:</strong> 128 GB</li>
+              <li><span class="spec-ico" aria-hidden="true">💾</span><strong>Memoria:</strong> 128 GB de almacenamiento</li>
               <li><span class="spec-ico" aria-hidden="true">⚙️</span><strong>Procesador:</strong> Exynos 1380</li>
               <li><span class="spec-ico" aria-hidden="true">📸</span><strong>Cámaras:</strong> 50 MP con OIS + 8 + 5 MP, selfie 13 MP</li>
               <li><span class="spec-ico" aria-hidden="true">🔋</span><strong>Batería:</strong> 5,000 mAh, carga rápida 25 W</li>
               <li><span class="spec-ico" aria-hidden="true">📶</span><strong>Red:</strong> 5G, AT&amp;T, color azul · IP67 y NFC</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/samsung-a35-128gb-att-azul-31060139/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/samsung-a35-128gb-att-azul-31060139/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
 
@@ -1561,7 +1661,7 @@
               <li><span class="spec-ico" aria-hidden="true">🔋</span><strong>Batería:</strong> 5,000 mAh, carga rápida 67 W</li>
               <li><span class="spec-ico" aria-hidden="true">📶</span><strong>Red:</strong> 4G, AT&amp;T, color negro</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/oppo-a78-256gb-att-negro--31058094/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/oppo-a78-256gb-att-negro--31058094/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="celulares" data-price="1400.00" data-off="85" data-save="8099.00">
@@ -1578,7 +1678,7 @@
               <li><span class="spec-ico" aria-hidden="true">🔋</span><strong>Batería:</strong> 5,000 mAh, carga rápida 80 W</li>
               <li><span class="spec-ico" aria-hidden="true">📶</span><strong>Red:</strong> AT&amp;T, color negro</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/vivo-v40-lite-256gb-at-t-negro-31061863/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/vivo-v40-lite-256gb-at-t-negro-31061863/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="celulares" data-price="1460.00" data-off="80" data-save="5839.00">
@@ -1589,14 +1689,14 @@
             <h3>Xiaomi Mi 8 Lite 128GB</h3>
             <div class="card-store"><span class="store"><span class="mono">E</span>Elektra</span></div>
             <ul class="specs">
-              <li title="Ojo: modelo viejo, lanzado en 2018"><span class="spec-ico" aria-hidden="true">⚠️</span><strong>Ojo:</strong> modelo viejo (2018)</li>
+              <li><span class="spec-ico" aria-hidden="true">⚠️</span><strong>Ojo:</strong> modelo viejo, lanzado en 2018</li>
               <li><span class="spec-ico" aria-hidden="true">🖥️</span><strong>Pantalla:</strong> 6.26&quot; IPS LCD Full HD+</li>
               <li><span class="spec-ico" aria-hidden="true">💾</span><strong>Memoria:</strong> 6 GB RAM + 128 GB</li>
               <li><span class="spec-ico" aria-hidden="true">⚙️</span><strong>Procesador:</strong> Snapdragon 660</li>
               <li><span class="spec-ico" aria-hidden="true">📸</span><strong>Cámaras:</strong> 12 + 5 MP, selfie 24 MP</li>
               <li><span class="spec-ico" aria-hidden="true">🔋</span><strong>Batería:</strong> 3,350 mAh, carga rápida 18 W · 4G, dual SIM, negro medianoche</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/xiaomi-mi-8-lite-128gb-dual-sim-negro-medianoche-31035487/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/xiaomi-mi-8-lite-128gb-dual-sim-negro-medianoche-31035487/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="celulares" data-price="1200.00" data-off="84" data-save="6299.00">
@@ -1614,7 +1714,7 @@
               <li><span class="spec-ico" aria-hidden="true">🔋</span><strong>Batería:</strong> 5,100 mAh, carga rápida 45 W</li>
               <li><span class="spec-ico" aria-hidden="true">📶</span><strong>Red:</strong> 5G, libre, color negro</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/oppo-a80-256gb-libre-negro-31060765/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/oppo-a80-256gb-libre-negro-31060765/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
 
@@ -1645,7 +1745,7 @@
               <li><span class="spec-ico" aria-hidden="true">🔋</span><strong>Batería:</strong> 5,000 mAh, carga rápida 25 W</li>
               <li><span class="spec-ico" aria-hidden="true">📶</span><strong>Red:</strong> 5G, AT&amp;T, color azul · IP67</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/samsung-a55-128gb-att-azul-31060143/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/samsung-a55-128gb-att-azul-31060143/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="celulares" data-price="1800.00" data-off="80" data-save="7199.00">
@@ -1663,7 +1763,7 @@
               <li><span class="spec-ico" aria-hidden="true">🔋</span><strong>Batería:</strong> 5,000 mAh, carga rápida 25 W</li>
               <li><span class="spec-ico" aria-hidden="true">📶</span><strong>Red:</strong> 5G, libre, color azul · IP67</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/samsung-galaxy-a55-128gb-libre-azul-31059934-1300703583/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/samsung-galaxy-a55-128gb-libre-azul-31059934-1300703583/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="celulares" data-price="1800.00" data-off="70" data-save="4199.00">
@@ -1681,7 +1781,7 @@
               <li><span class="spec-ico" aria-hidden="true">🔋</span><strong>Batería:</strong> 6,000 mAh, carga rápida 35 W</li>
               <li><span class="spec-ico" aria-hidden="true">📶</span><strong>Red:</strong> 4G, AT&amp;T, color verde · IP64</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/honor-x7c-256gb-at-t-verde-31061994/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/honor-x7c-256gb-at-t-verde-31061994/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="celulares" data-price="2000.00" data-off="80" data-save="7999.00">
@@ -1692,14 +1792,14 @@
             <h3>Moto Edge 50 512GB AT&amp;T</h3>
             <div class="card-store"><span class="store"><span class="mono">E</span>Elektra</span></div>
             <ul class="specs">
-              <li title="Pantalla: 6.67&quot; pOLED 2712×1220, 120 Hz"><span class="spec-ico" aria-hidden="true">🖥️</span><strong>Pantalla:</strong> 6.67&quot; pOLED 2712×1220 120 Hz</li>
+              <li><span class="spec-ico" aria-hidden="true">🖥️</span><strong>Pantalla:</strong> 6.67&quot; pOLED 2712×1220, 120 Hz</li>
               <li><span class="spec-ico" aria-hidden="true">💾</span><strong>Memoria:</strong> 12 GB RAM + 512 GB</li>
               <li><span class="spec-ico" aria-hidden="true">⚙️</span><strong>Procesador:</strong> Snapdragon 7 Gen 1</li>
               <li><span class="spec-ico" aria-hidden="true">📸</span><strong>Cámaras:</strong> 50 MP con OIS + 13 MP + tele 10 MP, selfie 32 MP</li>
               <li><span class="spec-ico" aria-hidden="true">🔋</span><strong>Batería:</strong> 5,000 mAh, carga 68 W e inalámbrica 15 W</li>
               <li><span class="spec-ico" aria-hidden="true">📶</span><strong>Red:</strong> 5G, AT&amp;T, color verde · IP68 y NFC</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/motorola-moto-edge-50-512gb-at-t-verde-310612569/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/motorola-moto-edge-50-512gb-at-t-verde-310612569/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
 
@@ -1730,7 +1830,7 @@
               <li><span class="spec-ico" aria-hidden="true">🔋</span><strong>Batería:</strong> 5,000 mAh, carga rápida 45 W</li>
               <li><span class="spec-ico" aria-hidden="true">📶</span><strong>Red:</strong> 5G, AT&amp;T, color naranja</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/oppo-reno-12-f-5g-256gb-att-naranja-31060789/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/oppo-reno-12-f-5g-256gb-att-naranja-31060789/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="celulares" data-price="2100.00" data-off="70" data-save="4899.00">
@@ -1748,7 +1848,7 @@
               <li><span class="spec-ico" aria-hidden="true">🔋</span><strong>Batería:</strong> 6,000 mAh, carga rápida 44 W</li>
               <li><span class="spec-ico" aria-hidden="true">📶</span><strong>Red:</strong> 4G, AT&amp;T, color negro · IP64</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/vivo-y28-256gb-at-t-negro-31061868/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/vivo-y28-256gb-at-t-negro-31061868/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="celulares" data-price="2400.00" data-off="70" data-save="5599.00">
@@ -1766,7 +1866,7 @@
               <li><span class="spec-ico" aria-hidden="true">🔋</span><strong>Batería:</strong> 5,000 mAh, carga rápida 35 W</li>
               <li><span class="spec-ico" aria-hidden="true">📶</span><strong>Red:</strong> 4G, AT&amp;T, color morado</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/honor-x8c-512gb-at-t-morado-31062405/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/honor-x8c-512gb-at-t-morado-31062405/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="celulares" data-price="2400.00" data-off="80" data-save="9599.00">
@@ -1784,7 +1884,7 @@
               <li><span class="spec-ico" aria-hidden="true">🔋</span><strong>Batería:</strong> 5,000 mAh, carga rápida 80 W</li>
               <li><span class="spec-ico" aria-hidden="true">📶</span><strong>Red:</strong> 5G, AT&amp;T, color gris</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/oppo-reno-12-5g-512gb-att-gris-31060788/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/oppo-reno-12-5g-512gb-att-gris-31060788/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
 
@@ -1808,14 +1908,14 @@
             <h3>Honor Magic 7 Lite 512GB Libre</h3>
             <div class="card-store"><span class="store"><span class="mono">E</span>Elektra</span></div>
             <ul class="specs">
-              <li title="Pantalla: 6.78&quot; AMOLED 2700×1224, 120 Hz"><span class="spec-ico" aria-hidden="true">🖥️</span><strong>Pantalla:</strong> 6.78&quot; AMOLED 2700×1224 120 Hz</li>
+              <li><span class="spec-ico" aria-hidden="true">🖥️</span><strong>Pantalla:</strong> 6.78&quot; AMOLED 2700×1224, 120 Hz</li>
               <li><span class="spec-ico" aria-hidden="true">💾</span><strong>Memoria:</strong> 8 GB RAM + 512 GB</li>
               <li><span class="spec-ico" aria-hidden="true">⚙️</span><strong>Procesador:</strong> Snapdragon 6 Gen 1</li>
               <li><span class="spec-ico" aria-hidden="true">📸</span><strong>Cámaras:</strong> 108 MP con OIS + 5 MP, selfie 16 MP</li>
               <li><span class="spec-ico" aria-hidden="true">🔋</span><strong>Batería:</strong> 6,600 mAh, carga rápida 66 W</li>
               <li><span class="spec-ico" aria-hidden="true">📶</span><strong>Red:</strong> 5G, libre, color morado</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/honor-magic-7-lite-512gb-libre-morado-31062385/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/honor-magic-7-lite-512gb-libre-morado-31062385/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="electrodomesticos" data-price="700.00" data-off="80" data-save="2799.00">
@@ -1831,7 +1931,7 @@
               <li><span class="spec-ico" aria-hidden="true">🎨</span><strong>Color:</strong> plateado</li>
               <li><span class="spec-ico" aria-hidden="true">🏭</span><strong>Marca:</strong> HKPRO</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/fabrica-de-hielo-hkpro-es80246-plateado-7004612-1300612307/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/fabrica-de-hielo-hkpro-es80246-plateado-7004612-1300612307/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="electrodomesticos" data-price="780.00" data-off="79" data-save="3019.00">
@@ -1847,7 +1947,7 @@
               <li><span class="spec-ico" aria-hidden="true">🏷️</span><strong>Modelo:</strong> ES65453</li>
               <li><span class="spec-ico" aria-hidden="true">🎨</span><strong>Color:</strong> plateado</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/horno-multifuncional-hkpro-20l-es65453-plateado-10006522/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/horno-multifuncional-hkpro-20l-es65453-plateado-10006522/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="clima" data-price="860.00" data-off="80" data-save="3439.00">
@@ -1858,13 +1958,13 @@
             <h3>Enfriador portátil Fancy 30L</h3>
             <div class="card-store"><span class="store"><span class="mono">E</span>Elektra</span></div>
             <ul class="specs">
-              <li title="Tipo: enfriador de aire portátil"><span class="spec-ico" aria-hidden="true">❄️</span><strong>Tipo:</strong> enfriador portátil</li>
+              <li><span class="spec-ico" aria-hidden="true">❄️</span><strong>Tipo:</strong> enfriador de aire portátil</li>
               <li><span class="spec-ico" aria-hidden="true">💧</span><strong>Capacidad:</strong> 30 litros</li>
               <li><span class="spec-ico" aria-hidden="true">⚡</span><strong>Voltaje:</strong> 127V</li>
               <li><span class="spec-ico" aria-hidden="true">🌀</span><strong>Velocidades:</strong> 3</li>
               <li><span class="spec-ico" aria-hidden="true">🏷️</span><strong>Modelo:</strong> EF00155</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/enfriador-portatil-fancy-30l-ef00155-127v-12003408/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/enfriador-portatil-fancy-30l-ef00155-127v-12003408/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
 
@@ -1893,7 +1993,7 @@
               <li><span class="spec-ico" aria-hidden="true">🏷️</span><strong>Modelo:</strong> HK-EGG8Q</li>
               <li><span class="spec-ico" aria-hidden="true">🎨</span><strong>Color:</strong> negra</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/parrilla-de-mesa-a-gas-lp-hkpro-hk-egg8q-negra-6003744-1300612334/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/parrilla-de-mesa-a-gas-lp-hkpro-hk-egg8q-negra-6003744-1300612334/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="clima" data-price="1975.00" data-off="75" data-save="5924.00">
@@ -1904,14 +2004,14 @@
             <h3>Aire de ventana LG 0.8T</h3>
             <div class="card-store"><span class="store"><span class="mono">E</span>Elektra</span></div>
             <ul class="specs">
-              <li title="Capacidad: 0.8 toneladas (8,000 BTU)"><span class="spec-ico" aria-hidden="true">❄️</span><strong>Capacidad:</strong> 0.8 toneladas</li>
+              <li><span class="spec-ico" aria-hidden="true">❄️</span><strong>Capacidad:</strong> 0.8 toneladas (8,000 BTU)</li>
               <li><span class="spec-ico" aria-hidden="true">⚡</span><strong>Voltaje:</strong> 115V</li>
               <li><span class="spec-ico" aria-hidden="true">🌡️</span><strong>Modo:</strong> solo frío</li>
               <li><span class="spec-ico" aria-hidden="true">🪟</span><strong>Tipo:</strong> de ventana</li>
               <li><span class="spec-ico" aria-hidden="true">♻️</span><strong>Eficiencia:</strong> EER 11.5</li>
               <li><span class="spec-ico" aria-hidden="true">🏷️</span><strong>Modelo:</strong> W081CE</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/aire-acondicionado-de-ventana-lg-0-8-tn-frio-115v-w081ce-12001802/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/aire-acondicionado-de-ventana-lg-0-8-tn-frio-115v-w081ce-12001802/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="clima" data-price="1992.00" data-off="76" data-save="6307.00">
@@ -1922,14 +2022,14 @@
             <h3>Minisplit Mabe tradicional 1T</h3>
             <div class="card-store"><span class="store"><span class="mono">E</span>Elektra</span></div>
             <ul class="specs">
-              <li title="Capacidad: 1 tonelada (12,000 BTU)"><span class="spec-ico" aria-hidden="true">❄️</span><strong>Capacidad:</strong> 1 tonelada</li>
+              <li><span class="spec-ico" aria-hidden="true">❄️</span><strong>Capacidad:</strong> 1 tonelada (12,000 BTU)</li>
               <li><span class="spec-ico" aria-hidden="true">⚡</span><strong>Voltaje:</strong> 115V</li>
               <li><span class="spec-ico" aria-hidden="true">🔌</span><strong>Tipo:</strong> tradicional (convencional)</li>
               <li><span class="spec-ico" aria-hidden="true">🌡️</span><strong>Modo:</strong> solo frío</li>
               <li><span class="spec-ico" aria-hidden="true">🧪</span><strong>Refrigerante:</strong> R410A</li>
               <li><span class="spec-ico" aria-hidden="true">🏷️</span><strong>Modelo:</strong> MMT12CABWCAM8</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/minisplit-tradicional-mabe-115v-1-ton-frio-mmt12cabwcam8-12002145/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/minisplit-tradicional-mabe-115v-1-ton-frio-mmt12cabwcam8-12002145/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="clima" data-price="2131.00" data-off="76" data-save="6748.00">
@@ -1940,12 +2040,12 @@
             <h3>Enfriador de ventana Symphony 33L</h3>
             <div class="card-store"><span class="store"><span class="mono">E</span>Elektra</span></div>
             <ul class="specs">
-              <li title="Tipo: enfriador de aire de ventana"><span class="spec-ico" aria-hidden="true">❄️</span><strong>Tipo:</strong> enfriador de ventana</li>
+              <li><span class="spec-ico" aria-hidden="true">❄️</span><strong>Tipo:</strong> enfriador de aire de ventana</li>
               <li><span class="spec-ico" aria-hidden="true">💧</span><strong>Capacidad:</strong> 33 litros</li>
               <li><span class="spec-ico" aria-hidden="true">🏭</span><strong>Línea:</strong> Arctic Circle de Symphony</li>
               <li><span class="spec-ico" aria-hidden="true">🎨</span><strong>Color:</strong> beige</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/enfriador-de-ventana-symphony-33l-arctic-circle-12002912-1300611905/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/enfriador-de-ventana-symphony-33l-arctic-circle-12002912-1300611905/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
 
@@ -1969,14 +2069,14 @@
             <h3>Aire de ventana LG 1T</h3>
             <div class="card-store"><span class="store"><span class="mono">E</span>Elektra</span></div>
             <ul class="specs">
-              <li title="Capacidad: 1 tonelada (12,000 BTU)"><span class="spec-ico" aria-hidden="true">❄️</span><strong>Capacidad:</strong> 1 tonelada</li>
+              <li><span class="spec-ico" aria-hidden="true">❄️</span><strong>Capacidad:</strong> 1 tonelada (12,000 BTU)</li>
               <li><span class="spec-ico" aria-hidden="true">⚡</span><strong>Voltaje:</strong> 220V</li>
               <li><span class="spec-ico" aria-hidden="true">🌡️</span><strong>Modo:</strong> solo frío</li>
               <li><span class="spec-ico" aria-hidden="true">🪟</span><strong>Tipo:</strong> de ventana</li>
               <li><span class="spec-ico" aria-hidden="true">⭐</span><strong>Certificado:</strong> Energy Star</li>
               <li><span class="spec-ico" aria-hidden="true">🏷️</span><strong>Modelo:</strong> W122CE</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/aire-acondicionado-de-ventana-lg-1-tn-frio-220v-w122ce-12002778/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/aire-acondicionado-de-ventana-lg-1-tn-frio-220v-w122ce-12002778/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="clima" data-price="2304.00" data-off="76" data-save="7295.00">
@@ -1987,14 +2087,14 @@
             <h3>Minisplit Mirage 1T CLF121D</h3>
             <div class="card-store"><span class="store"><span class="mono">E</span>Elektra</span></div>
             <ul class="specs">
-              <li title="Capacidad: 1 tonelada (12,000 BTU)"><span class="spec-ico" aria-hidden="true">❄️</span><strong>Capacidad:</strong> 1 tonelada</li>
+              <li><span class="spec-ico" aria-hidden="true">❄️</span><strong>Capacidad:</strong> 1 tonelada (12,000 BTU)</li>
               <li><span class="spec-ico" aria-hidden="true">⚡</span><strong>Voltaje:</strong> 220V</li>
               <li><span class="spec-ico" aria-hidden="true">🔌</span><strong>Tipo:</strong> convencional, línea Life 12</li>
               <li><span class="spec-ico" aria-hidden="true">🌡️</span><strong>Modo:</strong> solo frío</li>
               <li><span class="spec-ico" aria-hidden="true">♻️</span><strong>Eficiencia:</strong> más de 12 SEER</li>
               <li><span class="spec-ico" aria-hidden="true">🧪</span><strong>Refrigerante:</strong> R410A</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/minisplit-mirage-220v-1-ton-frio-clf121d-12002472/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/minisplit-mirage-220v-1-ton-frio-clf121d-12002472/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="electrodomesticos" data-price="2309.00" data-off="68" data-save="4890.00">
@@ -2005,13 +2105,13 @@
             <h3>Parrilla IHD FUJI60</h3>
             <div class="card-store"><span class="store"><span class="mono">E</span>Elektra</span></div>
             <ul class="specs">
-              <li title="Tipo: parrilla de gas para empotrar o sobreponer"><span class="spec-ico" aria-hidden="true">🍳</span><strong>Tipo:</strong> parrilla de gas empotrable</li>
+              <li><span class="spec-ico" aria-hidden="true">🍳</span><strong>Tipo:</strong> parrilla de gas para empotrar o sobreponer</li>
               <li><span class="spec-ico" aria-hidden="true">🔥</span><strong>Quemadores:</strong> 4</li>
               <li><span class="spec-ico" aria-hidden="true">📏</span><strong>Tamaño:</strong> 60 cm</li>
               <li><span class="spec-ico" aria-hidden="true">✨</span><strong>Cubierta:</strong> cristal templado</li>
               <li><span class="spec-ico" aria-hidden="true">⚠️</span><strong>Ojo:</strong> vendedor externo en Elektra</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/parrilla-gas-empotresobreponer-ihd-fuji60-cristal-templado-4q-1300354302/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/parrilla-gas-empotresobreponer-ihd-fuji60-cristal-templado-4q-1300354302/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="clima" data-price="2400.00" data-off="74" data-save="6999.00">
@@ -2022,14 +2122,14 @@
             <h3>Minisplit Mirage 1T SETCLF121T</h3>
             <div class="card-store"><span class="store"><span class="mono">E</span>Elektra</span></div>
             <ul class="specs">
-              <li title="Capacidad: 1 tonelada (12,000 BTU)"><span class="spec-ico" aria-hidden="true">❄️</span><strong>Capacidad:</strong> 1 tonelada</li>
+              <li><span class="spec-ico" aria-hidden="true">❄️</span><strong>Capacidad:</strong> 1 tonelada (12,000 BTU)</li>
               <li><span class="spec-ico" aria-hidden="true">⚡</span><strong>Voltaje:</strong> 230V</li>
               <li><span class="spec-ico" aria-hidden="true">🔌</span><strong>Tipo:</strong> convencional, línea Life 12 Plus</li>
               <li><span class="spec-ico" aria-hidden="true">🌡️</span><strong>Modo:</strong> solo frío</li>
               <li><span class="spec-ico" aria-hidden="true">♻️</span><strong>Eficiencia:</strong> 12.1 SEER</li>
               <li><span class="spec-ico" aria-hidden="true">🧪</span><strong>Refrigerante:</strong> R410A</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/minisplit-convencional-mirage-230v-1-ton-frio-setclf121t-12003271-1300712372/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/minisplit-convencional-mirage-230v-1-ton-frio-setclf121t-12003271-1300712372/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
 
@@ -2053,13 +2153,13 @@
             <h3>Minisplit Whirlpool 1T SWA3020Q</h3>
             <div class="card-store"><span class="store"><span class="mono">E</span>Elektra</span></div>
             <ul class="specs">
-              <li title="Capacidad: 1 tonelada (11,000 BTU)"><span class="spec-ico" aria-hidden="true">❄️</span><strong>Capacidad:</strong> 1 tonelada</li>
+              <li><span class="spec-ico" aria-hidden="true">❄️</span><strong>Capacidad:</strong> 1 tonelada (11,000 BTU)</li>
               <li><span class="spec-ico" aria-hidden="true">⚡</span><strong>Voltaje:</strong> 230V</li>
               <li><span class="spec-ico" aria-hidden="true">🌡️</span><strong>Modo:</strong> solo frío</li>
               <li><span class="spec-ico" aria-hidden="true">🔋</span><strong>Consumo:</strong> 1,331 W</li>
               <li><span class="spec-ico" aria-hidden="true">🏷️</span><strong>Modelo:</strong> SWA3020Q</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/minisplit-inverter-whirlpool-230v-1-ton-frio-swa3020q-12002733/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/minisplit-inverter-whirlpool-230v-1-ton-frio-swa3020q-12002733/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="clima" data-price="3250.00" data-off="75" data-save="9749.00">
@@ -2070,14 +2170,14 @@
             <h3>Minisplit Midea 1T</h3>
             <div class="card-store"><span class="store"><span class="mono">E</span>Elektra</span></div>
             <ul class="specs">
-              <li title="Capacidad: 1 tonelada (12,000 BTU)"><span class="spec-ico" aria-hidden="true">❄️</span><strong>Capacidad:</strong> 1 tonelada</li>
+              <li><span class="spec-ico" aria-hidden="true">❄️</span><strong>Capacidad:</strong> 1 tonelada (12,000 BTU)</li>
               <li><span class="spec-ico" aria-hidden="true">⚡</span><strong>Voltaje:</strong> 110V</li>
               <li><span class="spec-ico" aria-hidden="true">🔌</span><strong>Tipo:</strong> inverter</li>
               <li><span class="spec-ico" aria-hidden="true">🌡️</span><strong>Modo:</strong> solo frío</li>
               <li><span class="spec-ico" aria-hidden="true">♻️</span><strong>Eficiencia:</strong> 18.5 SEER</li>
               <li><span class="spec-ico" aria-hidden="true">🏷️</span><strong>Modelo:</strong> MAS12C1FVR</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/minisplit-inverter-midea-110v-1-ton-frio-mas12c1fvr-12003133-1300612074/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/minisplit-inverter-midea-110v-1-ton-frio-mas12c1fvr-12003133-1300612074/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="clima" data-price="3300.00" data-off="75" data-save="9899.00">
@@ -2088,14 +2188,14 @@
             <h3>Minisplit Samsung 1T AR12BVHQASI</h3>
             <div class="card-store"><span class="store"><span class="mono">E</span>Elektra</span></div>
             <ul class="specs">
-              <li title="Capacidad: 1 tonelada (12,000 BTU)"><span class="spec-ico" aria-hidden="true">❄️</span><strong>Capacidad:</strong> 1 tonelada</li>
+              <li><span class="spec-ico" aria-hidden="true">❄️</span><strong>Capacidad:</strong> 1 tonelada (12,000 BTU)</li>
               <li><span class="spec-ico" aria-hidden="true">⚡</span><strong>Voltaje:</strong> 220V</li>
               <li><span class="spec-ico" aria-hidden="true">🔌</span><strong>Tipo:</strong> Digital Inverter</li>
               <li><span class="spec-ico" aria-hidden="true">🌡️</span><strong>Modo:</strong> solo frío</li>
               <li><span class="spec-ico" aria-hidden="true">♻️</span><strong>Eficiencia:</strong> 16 SEER</li>
               <li><span class="spec-ico" aria-hidden="true">🧪</span><strong>Refrigerante:</strong> R410A</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/minisplit-inverter-samsung-220v-1-ton-frio-ar12bvhqasi-ax--12003210/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/minisplit-inverter-samsung-220v-1-ton-frio-ar12bvhqasi-ax--12003210/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="electrodomesticos" data-price="3300.00" data-off="70" data-save="7699.00">
@@ -2113,7 +2213,7 @@
               <li><span class="spec-ico" aria-hidden="true">🧦</span><strong>Extra:</strong> filtro atrapa pelusas grande</li>
               <li><span class="spec-ico" aria-hidden="true">🏷️</span><strong>Modelo:</strong> DWM-K523PBA</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/lavadora-de-2-tinas-winia-dwm-k523pba-26kg-blanca-8004011-1300712382/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/lavadora-de-2-tinas-winia-dwm-k523pba-26kg-blanca-8004011-1300712382/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
 
@@ -2137,14 +2237,14 @@
             <h3>Minisplit Mabe 1T inverter</h3>
             <div class="card-store"><span class="store"><span class="mono">E</span>Elektra</span></div>
             <ul class="specs">
-              <li title="Capacidad: 1 tonelada (12,331 BTU/h)"><span class="spec-ico" aria-hidden="true">❄️</span><strong>Capacidad:</strong> 1 tonelada</li>
+              <li><span class="spec-ico" aria-hidden="true">❄️</span><strong>Capacidad:</strong> 1 tonelada (12,331 BTU/h)</li>
               <li><span class="spec-ico" aria-hidden="true">⚡</span><strong>Voltaje:</strong> 115V</li>
               <li><span class="spec-ico" aria-hidden="true">🔌</span><strong>Tipo:</strong> inverter</li>
               <li><span class="spec-ico" aria-hidden="true">🌡️</span><strong>Modo:</strong> solo frío</li>
               <li><span class="spec-ico" aria-hidden="true">🔋</span><strong>Consumo:</strong> 1,200 W</li>
               <li><span class="spec-ico" aria-hidden="true">🏷️</span><strong>Modelo:</strong> MMI12CABWCA6M8</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/minisplit-inverter-mabe-115v-1-ton-frio-mmi12cabwca6m8-12002469-1300712376/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/minisplit-inverter-mabe-115v-1-ton-frio-mmi12cabwca6m8-12002469-1300712376/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="clima" data-price="4000.00" data-off="75" data-save="11699.00">
@@ -2155,14 +2255,14 @@
             <h3>Minisplit Whirlpool 1T WA5059Q</h3>
             <div class="card-store"><span class="store"><span class="mono">E</span>Elektra</span></div>
             <ul class="specs">
-              <li title="Capacidad: 1 tonelada (11,000 BTU)"><span class="spec-ico" aria-hidden="true">❄️</span><strong>Capacidad:</strong> 1 tonelada</li>
+              <li><span class="spec-ico" aria-hidden="true">❄️</span><strong>Capacidad:</strong> 1 tonelada (11,000 BTU)</li>
               <li><span class="spec-ico" aria-hidden="true">⚡</span><strong>Voltaje:</strong> 220V</li>
               <li><span class="spec-ico" aria-hidden="true">🔌</span><strong>Tipo:</strong> inverter Xpert Energy Saver</li>
               <li><span class="spec-ico" aria-hidden="true">🌡️</span><strong>Modo:</strong> solo frío</li>
               <li><span class="spec-ico" aria-hidden="true">🔋</span><strong>Consumo:</strong> 1,400 W</li>
               <li><span class="spec-ico" aria-hidden="true">🏷️</span><strong>Modelo:</strong> WA5059Q</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/minisplit-inverter-whirlpool-220v-1-ton-frio-wa5059q-12002335-1300611618/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/minisplit-inverter-whirlpool-220v-1-ton-frio-wa5059q-12002335-1300611618/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="clima" data-price="4299.00" data-off="66" data-save="8300.00">
@@ -2179,7 +2279,7 @@
               <li><span class="spec-ico" aria-hidden="true">🔢</span><strong>Modelo:</strong> HKMSSF1IN-24</li>
               <li><span class="spec-ico" aria-hidden="true">🏠</span><strong>Tipo:</strong> Unidad interior de pared</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/minisplit-inverter-hkpro-1t-frio-115-hkmssf1in-24-12003491/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/minisplit-inverter-hkpro-1t-frio-115-hkmssf1in-24-12003491/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="clima" data-price="4425.00" data-off="75" data-save="13274.00">
@@ -2196,7 +2296,7 @@
               <li><span class="spec-ico" aria-hidden="true">🍃</span><strong>Refrigerante:</strong> R32</li>
               <li><span class="spec-ico" aria-hidden="true">🔢</span><strong>Modelo:</strong> AR18BVHQASI</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/minisplit-inverter-samsung-220v-1-5-ton-frio-ar18bvhqasi-ax-12003200-1300612097/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/minisplit-inverter-samsung-220v-1-5-ton-frio-ar18bvhqasi-ax-12003200-1300612097/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
 
@@ -2226,7 +2326,7 @@
               <li><span class="spec-ico" aria-hidden="true">🍃</span><strong>Refrigerante:</strong> R410A</li>
               <li><span class="spec-ico" aria-hidden="true">🔢</span><strong>Modelo:</strong> MMI18CDBWCA6M8</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/minisplit-inverter-mabe-220v-1-5-ton-frio-mmi18cdbwca6m8-12002478-1300712395/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/minisplit-inverter-mabe-220v-1-5-ton-frio-mmi18cdbwca6m8-12002478-1300712395/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="clima" data-price="4560.00" data-off="76" data-save="14439.00">
@@ -2243,7 +2343,7 @@
               <li><span class="spec-ico" aria-hidden="true">👁️</span><strong>Sensor:</strong> Econavi</li>
               <li><span class="spec-ico" aria-hidden="true">🔢</span><strong>Modelo:</strong> CS-PE12UKV-6</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/minisplit-inverter-panasonic-220v-1-ton-frio-calor-cs-pe12ukv-6-12002225-1300629709/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/minisplit-inverter-panasonic-220v-1-ton-frio-calor-cs-pe12ukv-6-12002225-1300629709/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="clima" data-price="4656.00" data-off="76" data-save="14743.00">
@@ -2260,7 +2360,7 @@
               <li><span class="spec-ico" aria-hidden="true">📊</span><strong>Eficiencia:</strong> 18 SEER (línea FIT18)</li>
               <li><span class="spec-ico" aria-hidden="true">🔢</span><strong>Modelo:</strong> 182CI16</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/minisplit-inverter-frikko-220v-1-5-ton-frio-182ci16-12001988-1300611512/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/minisplit-inverter-frikko-220v-1-5-ton-frio-182ci16-12001988-1300611512/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="clima" data-price="4975.00" data-off="76" data-save="15754.00">
@@ -2277,7 +2377,7 @@
               <li><span class="spec-ico" aria-hidden="true">🔢</span><strong>Modelo:</strong> CS-YS18UKV-6</li>
               <li><span class="spec-ico" aria-hidden="true">🏠</span><strong>Tipo:</strong> Unidad interior de pared</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/minisplit-inverter-panasonic-220v-1-5-ton-frio-cs-ys18ukv-6-12002221-1300629721/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/minisplit-inverter-panasonic-220v-1-5-ton-frio-cs-ys18ukv-6-12002221-1300629721/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
 
@@ -2307,7 +2407,7 @@
               <li><span class="spec-ico" aria-hidden="true">📊</span><strong>Eficiencia:</strong> 18 SEER (línea FIT18)</li>
               <li><span class="spec-ico" aria-hidden="true">🔢</span><strong>Modelo:</strong> 182HI16</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/minisplit-inverter-frikko-220v-1-5-ton-frio-calor-182hi16-12001994-1300611537/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/minisplit-inverter-frikko-220v-1-5-ton-frio-calor-182hi16-12001994-1300611537/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="clima" data-price="5300.00" data-off="75" data-save="15899.00">
@@ -2324,7 +2424,7 @@
               <li><span class="spec-ico" aria-hidden="true">📶</span><strong>Extras:</strong> WindFree + Wi-Fi</li>
               <li><span class="spec-ico" aria-hidden="true">🔢</span><strong>Modelo:</strong> AR12BVFAMWK</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/minisplit-inverter-samsung-220v-1-ton-frio-ar12bvfamwk-ax-12003203-1300612109/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/minisplit-inverter-samsung-220v-1-ton-frio-ar12bvfamwk-ax-12003203-1300612109/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="clima" data-price="5625.00" data-off="75" data-save="16874.00">
@@ -2341,7 +2441,7 @@
               <li><span class="spec-ico" aria-hidden="true">📊</span><strong>Eficiencia:</strong> 20 SEER · Gold Fin</li>
               <li><span class="spec-ico" aria-hidden="true">🔢</span><strong>Modelo:</strong> VP242CR</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/minisplit-inverter-lg-220v-2-ton-frio-vp242cr-12002789/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/minisplit-inverter-lg-220v-2-ton-frio-vp242cr-12002789/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="clima" data-price="5750.00" data-off="75" data-save="17249.00">
@@ -2358,7 +2458,7 @@
               <li><span class="spec-ico" aria-hidden="true">🍃</span><strong>Refrigerante:</strong> R410A</li>
               <li><span class="spec-ico" aria-hidden="true">🔢</span><strong>Modelo:</strong> MMI24CDBWCA6M8</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/minisplit-inverter-mabe-220v-2-ton-frio-mmi24cdbwca6m8-12002470-1300628696/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/minisplit-inverter-mabe-220v-2-ton-frio-mmi24cdbwca6m8-12002470-1300628696/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
 
@@ -2388,7 +2488,7 @@
               <li><span class="spec-ico" aria-hidden="true">💨</span><strong>Extras:</strong> WindFree</li>
               <li><span class="spec-ico" aria-hidden="true">🔢</span><strong>Modelo:</strong> AR18BSHCMWK</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/minisplit-inverter-samsung-220v-1-5-ton-frio-calor-ar18bshcmwk-ax-12003207-1300612106/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/minisplit-inverter-samsung-220v-1-5-ton-frio-calor-ar18bshcmwk-ax-12003207-1300612106/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="clima" data-price="6285.00" data-off="76" data-save="19904.00">
@@ -2405,7 +2505,7 @@
               <li><span class="spec-ico" aria-hidden="true">🔢</span><strong>Modelo:</strong> CS-PE18UKV-6</li>
               <li><span class="spec-ico" aria-hidden="true">🏠</span><strong>Tipo:</strong> Unidad interior de pared</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/minisplit-inverter-panasonic-220v-1-5-ton-frio-calor-cs-pe18ukv-6-12002216-1300629725/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/minisplit-inverter-panasonic-220v-1-5-ton-frio-calor-cs-pe18ukv-6-12002216-1300629725/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="clima" data-price="6925.00" data-off="75" data-save="20774.00">
@@ -2422,7 +2522,7 @@
               <li><span class="spec-ico" aria-hidden="true">📶</span><strong>Extras:</strong> WindFree + Wi-Fi</li>
               <li><span class="spec-ico" aria-hidden="true">📊</span><strong>Eficiencia:</strong> 19.9 SEER</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/minisplit-inverter-samsung-220v-1-5-ton-frio-calor-ar18bseamwk-ax-12003193-1300612107/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/minisplit-inverter-samsung-220v-1-5-ton-frio-calor-ar18bseamwk-ax-12003193-1300612107/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="clima" data-price="7170.00" data-off="70" data-save="16729.00">
@@ -2439,7 +2539,7 @@
               <li><span class="spec-ico" aria-hidden="true">📊</span><strong>Eficiencia:</strong> 17 SEER</li>
               <li><span class="spec-ico" aria-hidden="true">🔢</span><strong>Modelo:</strong> AR24BVHQASI</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/minisplit-inverter-samsung-220v-2-ton-frio-ar24bvhqasi-ax-12003209-1300612104/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/minisplit-inverter-samsung-220v-2-ton-frio-ar24bvhqasi-ax-12003209-1300612104/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
 
@@ -2469,7 +2569,7 @@
               <li><span class="spec-ico" aria-hidden="true">💨</span><strong>Extras:</strong> WindFree</li>
               <li><span class="spec-ico" aria-hidden="true">🔢</span><strong>Modelo:</strong> AR24BVFAMWK</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/minisplit-inverter-samsung-220v-2-ton-frio-ar24bvfamwk-ax-12003204-1300612103/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/minisplit-inverter-samsung-220v-2-ton-frio-ar24bvfamwk-ax-12003204-1300612103/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="clima" data-price="7332.00" data-off="76" data-save="23217.00">
@@ -2486,7 +2586,7 @@
               <li><span class="spec-ico" aria-hidden="true">🔢</span><strong>Modelo:</strong> CS-PE24UKV-6</li>
               <li><span class="spec-ico" aria-hidden="true">🏠</span><strong>Tipo:</strong> Unidad interior de pared</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/minisplit-inverter-panasonic-220v-2-ton-frio-calor-cs-pe24ukv-6-12002226-1300629710/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/minisplit-inverter-panasonic-220v-2-ton-frio-calor-cs-pe24ukv-6-12002226-1300629710/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="computo" data-price="2499.00" data-off="67" data-save="5000.00">
@@ -2503,7 +2603,7 @@
               <li><span class="spec-ico" aria-hidden="true">🪟</span><strong>Sistema:</strong> Windows 11 Home</li>
               <li><span class="spec-ico" aria-hidden="true">⚖️</span><strong>Peso:</strong> 1.6 kg, color azul</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/laptop-asus-vivobook-go-15-intel-celeron-n4500-8gb-ram-128gb-ssd-azul-28011543-1300712358/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/laptop-asus-vivobook-go-15-intel-celeron-n4500-8gb-ram-128gb-ssd-azul-28011543-1300712358/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="computo" data-price="3499.00" data-off="65" data-save="6500.00">
@@ -2514,13 +2614,13 @@
             <h3>Tablet Lenovo P11 128GB</h3>
             <div class="card-store"><span class="store"><span class="mono">E</span>Elektra</span></div>
             <ul class="specs">
-              <li title="Pantalla: 11.5&quot; IPS 2K (2000×1200) 120 Hz"><span class="spec-ico" aria-hidden="true">📟</span><strong>Pantalla:</strong> 11.5&quot; IPS 2K 120 Hz</li>
+              <li><span class="spec-ico" aria-hidden="true">📟</span><strong>Pantalla:</strong> 11.5&quot; IPS 2K (2000×1200) 120 Hz</li>
               <li><span class="spec-ico" aria-hidden="true">🧠</span><strong>Procesador:</strong> MediaTek Helio G99</li>
               <li><span class="spec-ico" aria-hidden="true">💾</span><strong>Almacenamiento:</strong> 128 GB, expandible con microSD hasta 1 TB</li>
               <li><span class="spec-ico" aria-hidden="true">🔋</span><strong>Batería:</strong> 7,500 mAh con carga de 20 W</li>
               <li><span class="spec-ico" aria-hidden="true">📷</span><strong>Cámaras:</strong> 13 MP trasera · 8 MP frontal</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/tablet-lenovo-p11-2nd-gen-128gb-gris-28010890-1300710367/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/tablet-lenovo-p11-2nd-gen-128gb-gris-28010890-1300710367/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
 
@@ -2544,13 +2644,13 @@
             <h3>Pantalla Samsung 75&quot; UHD</h3>
             <div class="card-store"><span class="store"><span class="mono">E</span>Elektra</span></div>
             <ul class="specs">
-              <li title="Pantalla: 75&quot; Crystal UHD 4K (3840×2160)"><span class="spec-ico" aria-hidden="true">📺</span><strong>Pantalla:</strong> 75&quot; Crystal UHD 4K</li>
+              <li><span class="spec-ico" aria-hidden="true">📺</span><strong>Pantalla:</strong> 75&quot; Crystal UHD 4K (3840×2160)</li>
               <li><span class="spec-ico" aria-hidden="true">🧠</span><strong>Sistema:</strong> Tizen Smart TV</li>
               <li><span class="spec-ico" aria-hidden="true">⚡</span><strong>Refresco:</strong> 60 Hz</li>
               <li><span class="spec-ico" aria-hidden="true">🎨</span><strong>Imagen:</strong> HDR10+ y procesador Crystal 4K</li>
               <li><span class="spec-ico" aria-hidden="true">🔌</span><strong>Puertos:</strong> 3 HDMI · Wi-Fi y Bluetooth</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/pantalla-led-samsung-75-pulgadas-uhd-smart-un75cu7000f-1010902/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/pantalla-led-samsung-75-pulgadas-uhd-smart-un75cu7000f-1010902/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="sams" data-category="pantallas" data-price="3790.44" data-off="71" data-save="9208.56">
@@ -2561,13 +2661,13 @@
             <h3>Pantalla Samsung 58&quot; UHD</h3>
             <div class="card-store"><span class="store"><span class="mono">S</span>Sam's Club</span></div>
             <ul class="specs">
-              <li title="Pantalla: 58&quot; Crystal UHD 4K (3840×2160)"><span class="spec-ico" aria-hidden="true">📺</span><strong>Pantalla:</strong> 58&quot; Crystal UHD 4K</li>
+              <li><span class="spec-ico" aria-hidden="true">📺</span><strong>Pantalla:</strong> 58&quot; Crystal UHD 4K (3840×2160)</li>
               <li><span class="spec-ico" aria-hidden="true">🧠</span><strong>Sistema:</strong> One UI Tizen Smart TV</li>
               <li><span class="spec-ico" aria-hidden="true">⚡</span><strong>Refresco:</strong> 60 Hz</li>
               <li><span class="spec-ico" aria-hidden="true">🎨</span><strong>Imagen:</strong> procesador Crystal 4K con escalado a 4K</li>
               <li><span class="spec-ico" aria-hidden="true">🏷️</span><strong>Nota:</strong> precio de socio Sam&#x27;s Club</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.sams.com.mx/ip/pantalla-samsung-58-uhd-smart-tv-un58u8200hfxzx/981052403" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.sams.com.mx/ip/pantalla-samsung-58-uhd-smart-tv-un58u8200hfxzx/981052403" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="electrodomesticos" data-price="12999.00" data-off="60" data-save="19800.00">
@@ -2578,12 +2678,12 @@
             <h3>Empacadora al vacío industrial</h3>
             <div class="card-store"><span class="store"><span class="mono">E</span>Elektra</span></div>
             <ul class="specs">
-              <li title="Tipo: empacadora selladora al alto vacío"><span class="spec-ico" aria-hidden="true">🍳</span><strong>Tipo:</strong> selladora al alto vacío</li>
+              <li><span class="spec-ico" aria-hidden="true">🍳</span><strong>Tipo:</strong> empacadora selladora al alto vacío</li>
               <li><span class="spec-ico" aria-hidden="true">💨</span><strong>Bomba:</strong> capacidad de 8 m³/h</li>
               <li><span class="spec-ico" aria-hidden="true">⚡</span><strong>Potencia:</strong> 400 W</li>
               <li><span class="spec-ico" aria-hidden="true">🏭</span><strong>Uso:</strong> rudo / industrial</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/empacadora-alto-vacio-selladora-8m3-400w-uso-rudo-industrial-1300289345/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/empacadora-alto-vacio-selladora-8m3-400w-uso-rudo-industrial-1300289345/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="elektra" data-category="clima" data-price="4500.00" data-off="75" data-save="13499.00">
@@ -2594,13 +2694,13 @@
             <h3>Minisplit Mirage 2T</h3>
             <div class="card-store"><span class="store"><span class="mono">E</span>Elektra</span></div>
             <ul class="specs">
-              <li title="Capacidad: 2 toneladas (24,000 BTU/h)"><span class="spec-ico" aria-hidden="true">❄️</span><strong>Capacidad:</strong> 2 toneladas</li>
+              <li><span class="spec-ico" aria-hidden="true">❄️</span><strong>Capacidad:</strong> 2 toneladas (24,000 BTU/h)</li>
               <li><span class="spec-ico" aria-hidden="true">🔌</span><strong>Voltaje:</strong> 230 V</li>
               <li><span class="spec-ico" aria-hidden="true">⚙️</span><strong>Tipo:</strong> convencional (on/off), línea Life 12+</li>
               <li><span class="spec-ico" aria-hidden="true">🌡️</span><strong>Modo:</strong> solo frío</li>
               <li><span class="spec-ico" aria-hidden="true">🧪</span><strong>Refrigerante:</strong> R410A</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/minisplit-convencional-mirage-230v-2-ton-frio-setclf261t-12003273-1300712373/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/minisplit-convencional-mirage-230v-2-ton-frio-setclf261t-12003273-1300712373/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
 
@@ -2624,13 +2724,13 @@
             <h3>Aire LG DualCool 1T</h3>
             <div class="card-store"><span class="store"><span class="mono">E</span>Elektra</span></div>
             <ul class="specs">
-              <li title="Capacidad: 1 tonelada (12,000 BTU/h)"><span class="spec-ico" aria-hidden="true">❄️</span><strong>Capacidad:</strong> 1 tonelada</li>
+              <li><span class="spec-ico" aria-hidden="true">❄️</span><strong>Capacidad:</strong> 1 tonelada (12,000 BTU/h)</li>
               <li><span class="spec-ico" aria-hidden="true">🔌</span><strong>Voltaje:</strong> 220 V</li>
               <li><span class="spec-ico" aria-hidden="true">⚙️</span><strong>Tipo:</strong> Dual Inverter</li>
               <li><span class="spec-ico" aria-hidden="true">🌡️</span><strong>Modo:</strong> solo frío</li>
               <li><span class="spec-ico" aria-hidden="true">📶</span><strong>Extra:</strong> Wi-Fi SmartThinQ</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.elektra.mx/minisplit-inverter-lg-220v-1-ton-frio-vp122cr-12002787/p" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.elektra.mx/minisplit-inverter-lg-220v-1-ton-frio-vp122cr-12002787/p" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="liverpool" data-category="pantallas" data-price="29599.60" data-off="60" data-save="44399.40">
@@ -2641,13 +2741,13 @@
             <h3>Pantalla TCL QLED 98&quot;</h3>
             <div class="card-store"><span class="store"><span class="mono">L</span>Liverpool</span></div>
             <ul class="specs">
-              <li title="Pantalla: 98&quot; QLED 4K UHD (3840×2160)"><span class="spec-ico" aria-hidden="true">📺</span><strong>Pantalla:</strong> 98&quot; QLED 4K UHD</li>
+              <li><span class="spec-ico" aria-hidden="true">📺</span><strong>Pantalla:</strong> 98&quot; QLED 4K UHD (3840×2160)</li>
               <li><span class="spec-ico" aria-hidden="true">🧠</span><strong>Sistema:</strong> Google TV</li>
               <li><span class="spec-ico" aria-hidden="true">⚡</span><strong>Refresco:</strong> 144 Hz nativos</li>
               <li><span class="spec-ico" aria-hidden="true">🎨</span><strong>Imagen:</strong> procesador AiPQ Pro, HDR10+</li>
               <li><span class="spec-ico" aria-hidden="true">📈</span><strong>Nota:</strong> subió de precio, estaba en $27,999.20</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.liverpool.com.mx/tienda/pdp/pantalla-smart-tv-qled-de-98-pulgadas-4k-uhd-98q7k-con-google-tv/1173911927" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.liverpool.com.mx/tienda/pdp/pantalla-smart-tv-qled-de-98-pulgadas-4k-uhd-98q7k-con-google-tv/1173911927" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="liverpool" data-category="hogar" data-price="16499.70" data-off="70" data-save="38499.30">
@@ -2658,13 +2758,13 @@
             <h3>Consola Buxton madera</h3>
             <div class="card-store"><span class="store"><span class="mono">L</span>Liverpool</span></div>
             <ul class="specs">
-              <li title="Material: madera de álamo, marca West Elm"><span class="spec-ico" aria-hidden="true">🪵</span><strong>Material:</strong> madera de álamo</li>
-              <li title="Medidas: 183 cm de ancho × 68 cm de alto"><span class="spec-ico" aria-hidden="true">📏</span><strong>Medidas:</strong> 183 × 68 cm</li>
+              <li><span class="spec-ico" aria-hidden="true">🪵</span><strong>Material:</strong> madera de álamo, marca West Elm</li>
+              <li><span class="spec-ico" aria-hidden="true">📏</span><strong>Medidas:</strong> 183 cm de ancho × 68 cm de alto</li>
               <li><span class="spec-ico" aria-hidden="true">🎨</span><strong>Color:</strong> café claro</li>
               <li><span class="spec-ico" aria-hidden="true">🗄️</span><strong>Almacenaje:</strong> sí, con 2 estantes</li>
               <li><span class="spec-ico" aria-hidden="true">🔧</span><strong>Ensamblaje:</strong> no requiere</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.liverpool.com.mx/tienda/pdp/consola-buxton-de-madera-%c3%a1lamo/1161464780" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.liverpool.com.mx/tienda/pdp/consola-buxton-de-madera-%c3%a1lamo/1161464780" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="liverpool" data-category="hogar" data-price="14951.60" data-off="60" data-save="22427.40">
@@ -2676,12 +2776,12 @@
             <div class="card-store"><span class="store"><span class="mono">L</span>Liverpool</span></div>
             <ul class="specs">
               <li><span class="spec-ico" aria-hidden="true">🪵</span><strong>Material:</strong> madera, acabado mate</li>
-              <li title="Medidas: 160 cm de ancho × 80 cm de alto"><span class="spec-ico" aria-hidden="true">📏</span><strong>Medidas:</strong> 160 × 80 cm</li>
+              <li><span class="spec-ico" aria-hidden="true">📏</span><strong>Medidas:</strong> 160 cm de ancho × 80 cm de alto</li>
               <li><span class="spec-ico" aria-hidden="true">🗄️</span><strong>Cajones:</strong> 6 cajones</li>
               <li><span class="spec-ico" aria-hidden="true">🎨</span><strong>Color:</strong> café claro</li>
               <li><span class="spec-ico" aria-hidden="true">🔧</span><strong>Ensamblaje:</strong> sí requiere, uso en recámara</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.liverpool.com.mx/tienda/pdp/cajonera-eiffel-de-madera/1099713221" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.liverpool.com.mx/tienda/pdp/cajonera-eiffel-de-madera/1099713221" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
 
@@ -2705,13 +2805,13 @@
             <h3>Pantalla Samsung QLED 65&quot;</h3>
             <div class="card-store"><span class="store"><span class="mono">S</span>Suburbia</span></div>
             <ul class="specs">
-              <li title="Pantalla: 65&quot; QLED 4K (3840×2160)"><span class="spec-ico" aria-hidden="true">📺</span><strong>Pantalla:</strong> 65&quot; QLED 4K</li>
+              <li><span class="spec-ico" aria-hidden="true">📺</span><strong>Pantalla:</strong> 65&quot; QLED 4K (3840×2160)</li>
               <li><span class="spec-ico" aria-hidden="true">🧠</span><strong>Sistema:</strong> One UI Tizen Smart TV</li>
               <li><span class="spec-ico" aria-hidden="true">⚡</span><strong>Refresco:</strong> 60 Hz</li>
               <li><span class="spec-ico" aria-hidden="true">🎨</span><strong>Imagen:</strong> procesador Q4 AI con escalado a 4K</li>
               <li><span class="spec-ico" aria-hidden="true">🔌</span><strong>Puertos:</strong> 3 HDMI</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.suburbia.com.mx/tienda/pdp/pantalla-qled-65-pulgadas-4k-qn65q8faafxzx-con-tizen-con-ai-upscaling/SB5015257956" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.suburbia.com.mx/tienda/pdp/pantalla-qled-65-pulgadas-4k-qn65q8faafxzx-con-tizen-con-ai-upscaling/SB5015257956" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="suburbia" data-category="electrodomesticos" data-price="12999.00" data-off="51" data-save="13800.00">
@@ -2722,13 +2822,13 @@
             <h3>Refrigerador TCL 22 pies</h3>
             <div class="card-store"><span class="store"><span class="mono">S</span>Suburbia</span></div>
             <ul class="specs">
-              <li title="Capacidad: 22 pies cúbicos (633 L)"><span class="spec-ico" aria-hidden="true">🧊</span><strong>Capacidad:</strong> 22 pies cúbicos</li>
-              <li title="Tipo: side by side (dos puertas)"><span class="spec-ico" aria-hidden="true">🚪</span><strong>Tipo:</strong> side by side</li>
+              <li><span class="spec-ico" aria-hidden="true">🧊</span><strong>Capacidad:</strong> 22 pies cúbicos (633 L)</li>
+              <li><span class="spec-ico" aria-hidden="true">🚪</span><strong>Tipo:</strong> side by side (dos puertas)</li>
               <li><span class="spec-ico" aria-hidden="true">⚙️</span><strong>Tecnología:</strong> Eco-Inverter, Total No Frost</li>
               <li><span class="spec-ico" aria-hidden="true">💧</span><strong>Extra:</strong> dispensador de agua exterior</li>
               <li><span class="spec-ico" aria-hidden="true">🧊</span><strong>Hielo:</strong> bandeja dispensadora giratoria (Twist Ice Maker)</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.suburbia.com.mx/tienda/pdp/refrigerador-22-pies-inverter-y-no-frost-y-f%c3%a1brica-de-hielo-sbs22gwd/SB5014418867" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.suburbia.com.mx/tienda/pdp/refrigerador-22-pies-inverter-y-no-frost-y-f%c3%a1brica-de-hielo-sbs22gwd/SB5014418867" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="suburbia" data-category="electrodomesticos" data-price="6499.00" data-off="57" data-save="8700.00">
@@ -2739,14 +2839,14 @@
             <h3>Refrigerador Midea 10 pies</h3>
             <div class="card-store"><span class="store"><span class="mono">S</span>Suburbia</span></div>
             <ul class="specs">
-              <li title="Capacidad: 10 pies cúbicos (264 L)"><span class="spec-ico" aria-hidden="true">🧊</span><strong>Capacidad:</strong> 10 pies cúbicos</li>
-              <li title="Tipo: Top Mount, 2 puertas, congelador arriba"><span class="spec-ico" aria-hidden="true">🚪</span><strong>Tipo:</strong> Top Mount, 2 puertas</li>
+              <li><span class="spec-ico" aria-hidden="true">🧊</span><strong>Capacidad:</strong> 10 pies cúbicos (264 L)</li>
+              <li><span class="spec-ico" aria-hidden="true">🚪</span><strong>Tipo:</strong> Top Mount, 2 puertas, congelador arriba</li>
               <li><span class="spec-ico" aria-hidden="true">⚙️</span><strong>Compresor:</strong> Inverter Quattro</li>
               <li><span class="spec-ico" aria-hidden="true">❄️</span><strong>Enfriamiento:</strong> No Frost con Multi Air Flow</li>
               <li><span class="spec-ico" aria-hidden="true">🧊</span><strong>Hielos:</strong> fábrica Mega Ice Box y dispensador de agua</li>
               <li><span class="spec-ico" aria-hidden="true">🌿</span><strong>Filtro:</strong> Active C-Fresh antiolores</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.suburbia.com.mx/tienda/pdp/refrigerador-top-mount-10-pies-c%c3%babicos-inverter-no-frost-y-f%c3%a1brica-de-hielos-mdrt385mtm46wd/SB5014107721" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.suburbia.com.mx/tienda/pdp/refrigerador-top-mount-10-pies-c%c3%babicos-inverter-no-frost-y-f%c3%a1brica-de-hielos-mdrt385mtm46wd/SB5014107721" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="coppel" data-category="electrodomesticos" data-price="9199.00" data-off="50" data-save="9200.00">
@@ -2758,13 +2858,13 @@
             <div class="card-store"><span class="store"><span class="mono">C</span>Coppel</span></div>
             <ul class="specs">
               <li><span class="spec-ico" aria-hidden="true">🧺</span><strong>Capacidad:</strong> 20 kg</li>
-              <li title="Tipo: automática de carga superior con agitador"><span class="spec-ico" aria-hidden="true">⚙️</span><strong>Tipo:</strong> carga superior con agitador</li>
+              <li><span class="spec-ico" aria-hidden="true">⚙️</span><strong>Tipo:</strong> automática de carga superior con agitador</li>
               <li><span class="spec-ico" aria-hidden="true">🌀</span><strong>Sistema:</strong> Xpert System, agitador Double Action</li>
               <li><span class="spec-ico" aria-hidden="true">🔄</span><strong>Ciclos:</strong> 12 (8 automáticos y 4 manuales)</li>
               <li><span class="spec-ico" aria-hidden="true">✨</span><strong>Tina:</strong> acero inoxidable, tapa de cristal templado</li>
               <li><span class="spec-ico" aria-hidden="true">📏</span><strong>Medidas:</strong> 66 × 66 × 109 cm</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.coppel.com/pdp/lavadora-whirlpool-automatica-8mwtw2024wjm-20-kg-blanca-pm-6469033" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.coppel.com/pdp/lavadora-whirlpool-automatica-8mwtw2024wjm-20-kg-blanca-pm-6469033" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
 
@@ -2788,14 +2888,14 @@
             <h3>Estufa Mabe 30&quot;</h3>
             <div class="card-store"><span class="store"><span class="mono">C</span>Coppel</span></div>
             <ul class="specs">
-              <li title="Tamaño: 30&quot; (76 cm), de piso a gas"><span class="spec-ico" aria-hidden="true">🍳</span><strong>Tamaño:</strong> 30&quot; de piso a gas</li>
+              <li><span class="spec-ico" aria-hidden="true">🍳</span><strong>Tamaño:</strong> 30&quot; (76 cm), de piso a gas</li>
               <li><span class="spec-ico" aria-hidden="true">🔥</span><strong>Quemadores:</strong> 6</li>
               <li><span class="spec-ico" aria-hidden="true">♨️</span><strong>Horno:</strong> 126.6 L, termocontrol de 5 posiciones</li>
               <li><span class="spec-ico" aria-hidden="true">⚡</span><strong>Encendido:</strong> electrónico por botón</li>
               <li><span class="spec-ico" aria-hidden="true">🍲</span><strong>Parrillas:</strong> 3 superiores de fundición</li>
               <li><span class="spec-ico" aria-hidden="true">🧽</span><strong>Limpieza:</strong> Easy Clean Pro y Steam Clean</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.coppel.com/pdp/estufa-mabe-de-piso-30-con-6-quemadores-de-gas-emh7602js0-pm-6636623" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.coppel.com/pdp/estufa-mabe-de-piso-30-con-6-quemadores-de-gas-emh7602js0-pm-6636623" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="walmart" data-category="pantallas" data-price="23299.00" data-off="72" data-save="59700.00">
@@ -2807,13 +2907,13 @@
             <div class="card-store"><span class="store"><span class="mono">W</span>Walmart</span></div>
             <ul class="specs">
               <li><span class="spec-ico" aria-hidden="true">📺</span><strong>Pantalla:</strong> 65&quot; Neo QLED</li>
-              <li title="Resolución: 8K (7,680 × 4,320)"><span class="spec-ico" aria-hidden="true">🎞️</span><strong>Resolución:</strong> 8K</li>
+              <li><span class="spec-ico" aria-hidden="true">🎞️</span><strong>Resolución:</strong> 8K (7,680 × 4,320)</li>
               <li><span class="spec-ico" aria-hidden="true">⚡</span><strong>Refresco:</strong> 120 Hz (hasta 4K a 165 Hz)</li>
               <li><span class="spec-ico" aria-hidden="true">📱</span><strong>Sistema:</strong> Tizen Smart TV</li>
               <li><span class="spec-ico" aria-hidden="true">🧠</span><strong>Procesador:</strong> NQ8 AI Gen2</li>
               <li><span class="spec-ico" aria-hidden="true">🔊</span><strong>Sonido:</strong> 70 W · 4 puertos HDMI</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.walmart.com.mx/ip/pantalla-samsung-ai-65-pulgadas-neo-qled-8k-qn65qn800d/00880609546399" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.walmart.com.mx/ip/pantalla-samsung-ai-65-pulgadas-neo-qled-8k-qn65qn800d/00880609546399" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="walmart" data-category="pantallas" data-price="24999.00" data-off="55" data-save="30000.00">
@@ -2825,13 +2925,13 @@
             <div class="card-store"><span class="store"><span class="mono">W</span>Walmart</span></div>
             <ul class="specs">
               <li><span class="spec-ico" aria-hidden="true">📺</span><strong>Pantalla:</strong> 65&quot; OLED evo</li>
-              <li title="Resolución: 4K (3,840 × 2,160)"><span class="spec-ico" aria-hidden="true">🎞️</span><strong>Resolución:</strong> 4K</li>
+              <li><span class="spec-ico" aria-hidden="true">🎞️</span><strong>Resolución:</strong> 4K (3,840 × 2,160)</li>
               <li><span class="spec-ico" aria-hidden="true">⚡</span><strong>Refresco:</strong> 120 Hz (VRR hasta 165 Hz)</li>
               <li><span class="spec-ico" aria-hidden="true">📱</span><strong>Sistema:</strong> webOS 26</li>
               <li><span class="spec-ico" aria-hidden="true">🧠</span><strong>Procesador:</strong> α11 AI 4K Gen3</li>
               <li><span class="spec-ico" aria-hidden="true">🎬</span><strong>HDR/Audio:</strong> Dolby Vision y Dolby Atmos</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.walmart.com.mx/ip/tv-lg-65-pulgadas-oled-evo-ai-c6-4k-smart-tv-webos-2026/00880609668058" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.walmart.com.mx/ip/tv-lg-65-pulgadas-oled-evo-ai-c6-4k-smart-tv-webos-2026/00880609668058" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="walmart" data-category="pantallas" data-price="8359.00" data-off="63" data-save="14540.00">
@@ -2843,13 +2943,13 @@
             <div class="card-store"><span class="store"><span class="mono">W</span>Walmart</span></div>
             <ul class="specs">
               <li><span class="spec-ico" aria-hidden="true">📺</span><strong>Pantalla:</strong> 55&quot; Neo QLED Quantum Mini LED</li>
-              <li title="Resolución: 4K (3,840 × 2,160)"><span class="spec-ico" aria-hidden="true">🎞️</span><strong>Resolución:</strong> 4K</li>
+              <li><span class="spec-ico" aria-hidden="true">🎞️</span><strong>Resolución:</strong> 4K (3,840 × 2,160)</li>
               <li><span class="spec-ico" aria-hidden="true">⚡</span><strong>Refresco:</strong> 50 Hz (DLG 120 Hz)</li>
               <li><span class="spec-ico" aria-hidden="true">📱</span><strong>Sistema:</strong> Tizen Smart TV</li>
               <li><span class="spec-ico" aria-hidden="true">🧠</span><strong>Procesador:</strong> NQ4 AI</li>
               <li><span class="spec-ico" aria-hidden="true">🔊</span><strong>Sonido:</strong> 20 W · HDR10+</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.walmart.com.mx/ip/pantalla-samsung-55-neo-qled-qn1e-4k-vision-ai-2026-/00880609914027" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.walmart.com.mx/ip/pantalla-samsung-55-neo-qled-qn1e-4k-vision-ai-2026-/00880609914027" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
 
@@ -2880,7 +2980,7 @@
               <li><span class="spec-ico" aria-hidden="true">🐾</span><strong>Filtro:</strong> atrapa pelusas PetCare</li>
               <li><span class="spec-ico" aria-hidden="true">🌸</span><strong>Extra:</strong> función Scent+ para el suavizante</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.walmart.com.mx/ip/lavadora-lg-motor-inverter-direct-drive-wt18mv6-18-kg-carga-superior-ai-dd/00880609873840" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.walmart.com.mx/ip/lavadora-lg-motor-inverter-direct-drive-wt18mv6-18-kg-carga-superior-ai-dd/00880609873840" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="walmart" data-category="pantallas" data-price="1529.00" data-off="82" data-save="6966.00">
@@ -2898,7 +2998,7 @@
               <li><span class="spec-ico" aria-hidden="true">🎛️</span><strong>Sonido:</strong> dinámico DSP, compatible con TVs 4K y HD</li>
               <li><span class="spec-ico" aria-hidden="true">⚠️</span><strong>Nota:</strong> vendedor externo en Walmart</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.walmart.com.mx/ip/barra-de-sonido-veatool-para-tv-sistema-de-cine-en-casa-con-sonido-envolvente-de-60w-altavoz-de-tv-de-27-pulgadas-con-sonido-dinamico-dsp-compatible-con-televisores-4k-y-hd/00931344871349" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.walmart.com.mx/ip/barra-de-sonido-veatool-para-tv-sistema-de-cine-en-casa-con-sonido-envolvente-de-60w-altavoz-de-tv-de-27-pulgadas-con-sonido-dinamico-dsp-compatible-con-televisores-4k-y-hd/00931344871349" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="walmart" data-category="pantallas" data-price="5999.00" data-off="53" data-save="6857.00">
@@ -2909,14 +3009,14 @@
             <h3>Pantalla LG 50&quot; NANO</h3>
             <div class="card-store"><span class="store"><span class="mono">W</span>Walmart</span></div>
             <ul class="specs">
-              <li title="Pantalla: 50&quot; NANO (NanoCell)"><span class="spec-ico" aria-hidden="true">📺</span><strong>Pantalla:</strong> 50&quot; NANO</li>
-              <li title="Resolución: 4K (3,840 × 2,160)"><span class="spec-ico" aria-hidden="true">🎞️</span><strong>Resolución:</strong> 4K</li>
+              <li><span class="spec-ico" aria-hidden="true">📺</span><strong>Pantalla:</strong> 50&quot; NANO (NanoCell)</li>
+              <li><span class="spec-ico" aria-hidden="true">🎞️</span><strong>Resolución:</strong> 4K (3,840 × 2,160)</li>
               <li><span class="spec-ico" aria-hidden="true">⚡</span><strong>Refresco:</strong> 60 Hz (VRR hasta 60 Hz)</li>
               <li><span class="spec-ico" aria-hidden="true">📱</span><strong>Sistema:</strong> webOS 26</li>
               <li><span class="spec-ico" aria-hidden="true">🧠</span><strong>Procesador:</strong> α7 AI 4K Gen9</li>
               <li><span class="spec-ico" aria-hidden="true">🎬</span><strong>HDR:</strong> HDR10 Pro</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.walmart.com.mx/ip/Pantalla-Smart-TV-LG-50-pulgadas-NANO-4K-AI-NU850-webOS-2026/00880609670247" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.walmart.com.mx/ip/Pantalla-Smart-TV-LG-50-pulgadas-NANO-4K-AI-NU850-webOS-2026/00880609670247" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="walmart" data-category="pantallas" data-price="2199.00" data-off="60" data-save="3356.00">
@@ -2927,14 +3027,14 @@
             <h3>Audífonos Beats Solo³</h3>
             <div class="card-store"><span class="store"><span class="mono">W</span>Walmart</span></div>
             <ul class="specs">
-              <li title="Tipo: supraaurales inalámbricos, negro mate"><span class="spec-ico" aria-hidden="true">🎧</span><strong>Tipo:</strong> supraaurales inalámbricos</li>
+              <li><span class="spec-ico" aria-hidden="true">🎧</span><strong>Tipo:</strong> supraaurales inalámbricos, negro mate</li>
               <li><span class="spec-ico" aria-hidden="true">🔋</span><strong>Batería:</strong> hasta 40 horas</li>
               <li><span class="spec-ico" aria-hidden="true">⚡</span><strong>Carga rápida:</strong> Fast Fuel, 5 min = 3 horas</li>
               <li><span class="spec-ico" aria-hidden="true">📶</span><strong>Conexión:</strong> Bluetooth Clase 1, chip Apple W1</li>
               <li><span class="spec-ico" aria-hidden="true">🎙️</span><strong>Micrófono:</strong> dual con beamforming</li>
               <li><span class="spec-ico" aria-hidden="true">🪶</span><strong>Peso:</strong> 215 g</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.walmart.com.mx/ip/audifonos-inalambricos-beats-solo-wireless-matte-black-mx432ll-a-beats-mx432ll-a/00019019931242" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.walmart.com.mx/ip/audifonos-inalambricos-beats-solo-wireless-matte-black-mx432ll-a-beats-mx432ll-a/00019019931242" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
 
@@ -2959,12 +3059,12 @@
             <div class="card-store"><span class="store"><span class="mono">W</span>Walmart</span></div>
             <ul class="specs">
               <li><span class="spec-ico" aria-hidden="true">🌸</span><strong>Contenido:</strong> 200 ml</li>
-              <li title="Tipo: Eau de Parfum (EDP), para hombre"><span class="spec-ico" aria-hidden="true">💧</span><strong>Tipo:</strong> Eau de Parfum, para hombre</li>
+              <li><span class="spec-ico" aria-hidden="true">💧</span><strong>Tipo:</strong> Eau de Parfum (EDP), para hombre</li>
               <li><span class="spec-ico" aria-hidden="true">🍋</span><strong>Salida:</strong> menta, manzana acaramelada, limón y mandarina</li>
               <li><span class="spec-ico" aria-hidden="true">🌿</span><strong>Corazón:</strong> ambroxan, geranio y salvia esclarea</li>
               <li><span class="spec-ico" aria-hidden="true">🪵</span><strong>Fondo:</strong> vainilla, cedro, sándalo, pachulí y cuero</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.walmart.com.mx/ip/perfume-versace-eros-versace-eau-de-parfum-200ml/00801100386191" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.walmart.com.mx/ip/perfume-versace-eros-versace-eau-de-parfum-200ml/00801100386191" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
         <article class="card" data-store="sams" data-category="perfumes" data-price="523.87" data-off="61" data-save="804.99">
@@ -2976,13 +3076,13 @@
             <div class="card-store"><span class="store"><span class="mono">S</span>Sam's Club</span></div>
             <ul class="specs">
               <li><span class="spec-ico" aria-hidden="true">🌸</span><strong>Contenido:</strong> 100 ml</li>
-              <li title="Tipo: Eau de Toilette (EDT), para dama"><span class="spec-ico" aria-hidden="true">💧</span><strong>Tipo:</strong> Eau de Toilette, para dama</li>
+              <li><span class="spec-ico" aria-hidden="true">💧</span><strong>Tipo:</strong> Eau de Toilette (EDT), para dama</li>
               <li><span class="spec-ico" aria-hidden="true">🍬</span><strong>Salida:</strong> frutas confitadas, naranja amarga y limón</li>
               <li><span class="spec-ico" aria-hidden="true">🍭</span><strong>Corazón:</strong> goma de mascar, rosa de Bulgaria, durazno y canela</li>
               <li><span class="spec-ico" aria-hidden="true">🪵</span><strong>Fondo:</strong> almizcle, ambroxan y cedro</li>
               <li><span class="spec-ico" aria-hidden="true">⚠️</span><strong>Nota:</strong> precio de socio Sam&#x27;s Club</li>
             </ul>
-            <a class="btn btn-ml" href="https://www.sams.com.mx/ip/eau-de-toilette-moschino-bubble-gum-toy-2-para-dama-100-ml/981013335" target="_blank" rel="noopener sponsored">Ver en tienda</a>
+            <a class="btn btn-ml detail-open" href="https://www.sams.com.mx/ip/eau-de-toilette-moschino-bubble-gum-toy-2-para-dama-100-ml/981013335" target="_blank" rel="noopener sponsored" aria-haspopup="dialog">Ver detalles</a>
           </div>
         </article>
       </div>
@@ -3423,6 +3523,46 @@ atOptions = {
   <button type="button" class="bottom-tab" role="tab" id="tabBottomAvisos" data-tab-target="avisos" aria-selected="false" aria-controls="panel-avisos"><span class="tab-ico" aria-hidden="true">📢</span>Avisos</button>
   <button type="button" class="bottom-tab" role="tab" id="tabBottomNotificaciones" data-tab-target="notificaciones" aria-selected="false" aria-controls="panel-notificaciones"><span class="tab-ico" aria-hidden="true">🔔</span>Notificaciones</button>
 </nav>
+
+
+<!-- Ventana de detalle: se llena con los datos de la tarjeta que se toca -->
+<div class="detail-backdrop" id="detailBackdrop" hidden>
+  <section class="detail-panel" id="detailPanel" role="dialog" aria-modal="true" aria-labelledby="detailName" data-store="">
+    <span class="detail-handle" aria-hidden="true"></span>
+    <button type="button" class="detail-close" id="detailCloseBtn" aria-label="Cerrar detalles y regresar a las ofertas">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="detail-scroll" id="detailScroll">
+      <div class="detail-top">
+        <div class="detail-media">
+          <span class="off-badge-media" id="detailBadge"></span>
+          <img id="detailImg" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5Ojf/2wBDAQoKCg0MDRoPDxo3JR8lNzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzf/wAARCAKAAoADASIAAhEBAxEB/8QAHAABAAIDAQEBAAAAAAAAAAAAAAIDAQQHCAUG/8QASRABAAIAAwMIBQgGBwgDAAAAAAECAwQRBSExBjVBUXFzsbIHEjRhgQgTFCIkMpGhIyU2UnTBFTNFU3LR8CZCRmJjgsLhZJKi/8QAGAEBAQEBAQAAAAAAAAAAAAAAAAECAwT/xAAfEQEAAgIDAQEBAQAAAAAAAAAAAQIDMREyQRIhE1H/2gAMAwEAAhEDEQA/AO4gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMTaI4yzLmvpb5fYnJrLU2bsi1f6VzNfW+cmNfo+H+9p+9PR8ZEmeH67b3KvYXJ2I/pjaeBl7zGsYcz6157KxrL87T0t8l8XE9XCxM7eP3q5WdPzl5wn6Rn85fGzGNiY2NiW1viYlpta0++Zfqdlcn4itb5i3zdZ/GWohytk4071lfSBybx6xM5++Fr/AHuBev8AJ9PL8pth5iP0O18lbtxqx4uH4ezslSulMXGr74ss+gYVvu522nVeNV+UjLLvuDmsDHjXBxsPEjrpeJ8Furz3Gy8Ss64OYwJnr9X1Z/Js4WJt/K+z57MViOHzebvH5aynyv8AWP8AHe9Y62XDMPlPyuytvq53N20/e9TEj86trC9JPKXL6Rj4eDiRHTiZWYmfjW38k+Za/rV2nUcjwPS5m6z9p2blbdfq4l6TP4xL6eV9Lmzre1bOzGHP/SxaXj89DiVi9XSR+KwPSdyexNPnJzmF/jy8z5dX0cty65M5idKbYy9Z6sXXD80QjX1D9IPn4G2dl5iInL7RymLrw9THrP8ANu1vFqxas+tE8JjeKmMakSDIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMW4PK3KvPX23tvau17zNoxsxaMP3UrPq1j8Ih6jztprlMe0TpMYdp/KXlLTXYFbdM2mZaq45p/IW8jMlXNbRw4vGsa6y/YbRmPpM1rGla7oh+e9H2kZ/f1S+vtnM0y3z+NffFY1062nL1C+NhYUeti3rSOu06M4OYwcb+qxaXn/AJbavx2YtiZrE+dzVpveY+7ruj3adTUvjYuTxa4mFHzdo4T0T2wz9OsYnQPWnXdJ87eOFpfN2LtKm0cv60RpiRutXXXSe3qb9ulqJ5c5rx+JfS8avC8/if0hjRxmJ7WvaFN5VG3bPxb7+DS3bWFVsTJ4n9ZlMP4NS0q5tvRG1OBs206/NWpP/LJ9Dyk/1eZxq/Fq66moNmdnVt93NUt7r0jeswcvn8tPrZXM+rMcJw8W1PCWrW0xMb1sXt1hy+ph7e5T5T+r2jnd3/yJt5tW9kfSPymyF4+kYtc1SONcxgxv/wC6mk+L89bGvEfelXfMW3xbf1nDUWmHaeRvL/ZvKa/0XflNo1rrOWxLa+vHXSf97s4x1P2ETrDyzjTemNh5rKYlsDNYNovhYtJ0mto6XoTkHyijlLybyu0LxWuY34eYpXhXErx/Hj8WJh2pf6fowEdAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGvtD2HMd1bwl5Ur+ztO2XqvaHsOY7q3hLyrX9nadstVcc3j6PID2/8A7ZbPK2LXyuYrWN+kzpHuavIDfn/hL7G1KRiY2JWd8TM8WpcvX4ecev0qPWtEVvppbqiTatMLD+kVwsSL4MTEUv6s19eevSd8LNo7LnCtOHeZphRM/N43qzMVjqtp0e9q12Tj3tHrZvJTh9FvpUW/CsfW/LViYemJif1ucj7Xrn7RE/VnDmZfsLzOj5uxtm4eSpN49ab2jT1rV0mfh0PoWnSGo/HC8xM/iu8qLytvaJ14SovPvaZQmUJZt0q5lEZ13sxKGpEgvr0LKzuUVlbEgzMxpprKrEnismVN598gptO9030E5mf1zlJn6sXw8WI98xMT4Q5hed/+bonoI502v3VPNKS3j7OzQAw9IAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADXz/sOY7q3hLyrH7O07Zeqtoew5jureEvKtZ/2erHTFpiWquObxv8AID27/tl9vO2+04mvW+FyC9v+EvocoMzOVjHxY4xrp2q5etbPbTymVn1MaZtb9ysa6K8htPIY2LFaYc4eLPD1qREz8YfCmIw99p9bF6bTvmZni0c3e9bfW3Jy7xjjh0HWJj3PpcmMHL5nb+Uwc3FJw7WnSl+FrafVj4y/I8ntqWzuDOHjTrjYe6bfvx0T2/5PrWnd/wC13DlMfMuheknIbOwtl1zOBh0pmK3rWtqxETbXdMTpx/8ATmV5bWczmZzU1+lZjExvV19X5y820148WliTJH4lrcoXlDUtKE2VlLUiUNTXsBfWVsT8WvSd62JBK26N6q8pTKq88QVXnodF9BHOu1+5p5pc3vO90j0D86bX7mnmlJbx9nZwGHpAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAaO2+Zs9/DYnll5ex92yMTvP5Q9Q7c5mz/8ADYnll5dxuZ8XvP8Axhqrhm8bfIP2/wCEtjlRScXDx613zv8A82ryF9vjsl9XaNYtmMSs9MteOfr8PmseYtXEiPq3j1o/n+bWzWYrjViKRMb9+sPu5vZcxa0RhfO4Np1mkW9W1Z66z/JVg7Eyt7xMf0hP/TthUr+N9Z8GOHoi8IclcK0Zy19/qxTfL9TaVOVy9MvherSlaRpwjf8AnxntTs1EON55lVefepvKzEncovPFWEbSrlm0yhMgzqzqr1ZiQX1nqWVlRWd6yJBO0ypvOuqUzP8AkrvIKrTvdK9A/Om1u5p5pc0tPvdK9A/Ou1+5p5pSdN4+ztADD0gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANHbnM2f/AIbE8svLuNzPi95Hlh6i25zNn/4bE8svLuNzRi95/wCMN1cM3jY5Dbs/HZMvrZ6ftWJ2vj8h502hXsl9bPz9qvx4rDn6qjrSrOius706yonMq7pa9qu07gU3njxUXnjvW4kqLyiK7ShMs2lCZBnVmJQ1Y1EX1mVsTua9Z00W1kVK07lV54p2ncqtIK7W3um+gWf1rtfuaeaXMLTvdO9AvOm1+5p5pSzePs7SAw9IAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADR25zNn/wCGxPLLy9jR+qMXvP8Axh6j2xScTZOdpX71sviRH/1l5bvaL7EveImK2xN2vZp/Jqrjm8W8id2fp8X1c9b7TftfJ5Fz+sK/F9TOz9pv2tOU7Vap1lVExrxTrKiequ87ktVdp3ApxJa95XYjWvKIjaVczuStKuZ7RGdTVHU1UXVlZWVNZW1lFZlXeU5lXaQVWmNXUPQJOu09r9zTzS5bbi6l6Auc9r9zTzSlm8fZ2kBh6QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGvtD2HMd1bwl5Uru5O0/xPVe0PYcx3VvCXlWP2cp2z4tVcc3izkbP2+m99TO+037XyeR86Z+j6men7Tftacp2rTietVEpxPUIlM7ld53JTO6VV53KKcSVFpXYjXvKCFp3q7SzM+9GZUNSJ3sa9pHBBdWeCce/gqrPBZWQSmVd5hKZ3IW6QVW4upegLnPbHdU80uWW4w6n6Aectr9zTzSk6bp2dqAYekAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABr7QmIyGYmZ0iMK+/4S8qR+z1Y6YtMTD1LtvmbPfw2J5ZeXcfmnF14/OR5Yaq45vGOSMzGfo+nnZ+0X7XyuSm7PUfSzcx9It2teOU7QidE4lVE704lUTmejf2KrzuTmdyq8wgpxJa95hdiS17zuBCUJlm0ozKhqzEoxO8iQW1nqWRqqrO9bWesGZ106Vd/inO7pV2kFc8YdU9AXOe1+5p5pcqtxdV9APOe1+5p5pZnTdOztQDD0gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANHbnM2f/AIbE8svLuPzTi95Hlh6l2rT53Zmbw5nSLYF416tay8r2tN9hTedIm95nSOiOH8mquObxjktP27DfRzk/aL9r5nJndnMP4voZyftFu1YcZ2jEpxKqJhOJUS1V3nd0pTP+tFd5BTeeOqi628qLyCFpQ17WbSjMqHZxZhHXezE7gW1WR2qaytrO4Gba6daEpTPR/JG08UkVW4uq+gDnPa/c080uVW4uregDnLa/c080pOm6dnagGHpAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAa+0PYcx3VvCXlSP2ep2y9V7Q9hzHdW8JeVI/Z6nbLVXHL4q5NzMZ2nbL6Gbn7RbtfO5Pbs5RvZqf09u1pynbFZTidVVUon3iJzP+tFdpSmZ06Vdp+IKrz71F596286qLyIhZDWWbShMipdIhqlEqq2krazqoqtqCWqM9KSMpJCqzq3oA5y2v3NPNLlNuLqvyf8AnLa/c080pOmqdnbAGHpAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAa+0PYcx3VvCXlP/AIep2vVm0PYcx3VvCXlLX/Z6nbLVXHL4p2BOmbr1at3NTrj2n3tDYXtNG7mJ/TT2tOM7YrKyJ6lVZTjfxBKZ3K7z70plC0iKbzxUWlbeVFpVUbShM9rNp96GorOqUSgzE+8F1ZnVZVTVbQE5mUZlno0RkFVuLq/yf+ctr9zTzS5Rfi6v8n/nLa/c080szpqnZ2wBh6QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGvtD2HMd1bwl5S/4ep2y9W7Q9hzHdW8JeUv+H6drVXHN41ti7sxRt5j+untaWyJ0x6trHn9LZtxnbNZWVlTVZCInM9n4KrzKequ87twKbqbLbz71FpFQtOso6szO9jVVZgiZ1Y1ZjiCyszK2vSqqtrwBL47mJJn3sTKSK7Or/J+5y2x3NPNLk1tzrHyft+0tsdzTzSTpunZ20BzegAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABr7Q9hzHdW8JeUp5gw+2Xq3aHsOY7q3hLyj/YFP8UtVccvjT2TP6araxp/SWamzN2NVs4s/pJ7WocrbZrKys/60U1lZE+9WU9dyu/VvS19yu/DdIKsTiptMLLzx3qrSNIyizKEz1AylE+KMe9mAWVldXgpr0La8ATmZ6UehmZ3MT0gqtO91j5P3OW1+5p5pcms6z8n3nHbHc080pOmqdnbQHN6QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGvn/Ycx3VvCXlH+wKds+L1dtD2HMd1bwl5RnmDD7Z8WquOXxo7Pn9LVfiT+klrZCfr1ntX3n689rUacrbSrwWxPBTWVke5UT1V3S9+5C87uIQpv0qbLb8VUzqKjKMkzv4sa9YMwlCMSygsp0LqqKcYXUnrlRKWJncE8AVWdY+T5zltjuaeaXJ7cXWPk+c5bY7mnmlmdNU7O3AMPSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA18/7DmO6t4S8n25ip2z4vWG0PYcx3VvCXk+eY8Ptnxaq45fGhk50vVdefryoyu61e1ZefrtRpyttbWVlVNeCyJlUT14q7zu4pTP+tELSCq+u9VKy/SqkVGYY0ZnexvQI4wzG9iOLPQKsotqpoupoqJMSz4MW4Sgpl1r5PnOO2O5p5pcls618nznPbHc4fmlJ01Ts7cAw9IAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADX2h7DmO6t4S8nzzJh9svWGf9hzHdW8JeTpmf6Ep2y1Vxy+Pn5b71e1bb7/BTl+MLLT9ZqHK21lFldVVFlZkRPXirun2R+Cu8qqq/SqvK2ymwMMMsJIydHuDoFTpxXUVVW0VE0bcJ3s9iNpQVW4ut/J85z2x3OH5pckmd7rXye+ctsdzh+aUnTVOzt4DD0gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANfaHsOY7q3hLybM/qbD7Z8XrLaHsOY7q3hLyZO/Y2H2z4tVccvjQwej4rJ+/KrB6E5+81GnK21lVtZVVlZURKZ9yFuCaF1VTfirlZZVKDGm9j4jEIMxO/izCLMLAsour+KmnQtqolPD3MWSRkFU8XWvk985bY7mnmlyWeLrXye+c9sdzh+aWbaax9nbwGHpAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAa+0PYsx3VvCXkv8AsjDj3y9aZ/2LMd1bwl5L/snD7Zaq45vGhhcITn7yvC4Qsn7zTlbadVtYVUXV3e4RmdyFoT6NELaKKbcZVzHW3MvSl5tFqRa2saRbh+PWjOFScpafVib6TbX3ROictcNKd3BjR9acLDibaYdfuzWN3Tpqp0n6PgTP1Yi1N0xGk7+MT4i8NDSZ4QlSl7W0rW0zx0iG/NvmsWNZiJil5019+4i+HGLasYlYjSmk+tpuiZROGnTWJ0lbVXM63mYndMysr1tMpIz+SUIyCq3F1r5PfOe2O5w/NLk08XWfk+R+stsdzh+aWbabx9nbwGHpAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUZ/wBhzHdW8JeSbc04fbP83rXP+xZjureEvJE81YfbLVXHL40cHhC7phTh8IXRxhqHK206rY3cFVVlREuj/JCyfRuQsCEYl8P1opaY9biqte+mnrTpppx6E7qrKMTe0zvtae2Ue3gzMbmNBeWY4swRDPAROqyqqq2oMywyxIK7Os/J75y2x3NPNLk1nWfk985bY7mnmlmzePs7eAw9IAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADXz/sWY7q3hLyRbmvD7Zet8/7DmO6t4S8j2n9W4fbPi1Vxy+NLD4Qujipp0L46Go05W2lXitjcqqtjdoqM9au07k54dCFgV2VyslXIMSwyaAQACdehZCFeCUAkxLLEgrni6z8nvnLbHc080uUTDq/ye+c9s9zTzSzZvH2dvAYekAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABr5/2HMd1bwl5GtzdTtnxeuc/7FmO6t4S8jW5up8fFqrjl8adOheorwhe1GnO20qrIV1WQrLKFuCUzuQt0AhZXKyVcgx0gAAlHYCVeCUIxGicAz0MSzH4MSCMur/J75z2z3OH5pcomHW/k94NvpO2sf/diuFT4zMz/ACZtpvH2drAYekAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABRno1yePEf3dvCXkO0/YK+6Z8XsHEiLUms8JjSXkHa+XxNnZzO7OxomMTK5jEw7Rp1Wn+W9qrlkjTRrPBsdTTpeImG5XfpMNQ5W2lVOEaxKyK7lZR1RlZ6ssTSZ6AVSrmGx81LE4XX4oNfT3Gi/1KRxtH4sTOFHG8KKdN6UVT+dwYn734H0nD6In8EGa01WVw0IzP7uFaSc1ia7qRXtmA4W+pu4E4cqPpWLadIxMPXqidZ/J9DZmxdt7Xxfm9n5HOZi0/3eBbSO206RHbMnK/MtHFmtK6y9E+iHk7ibB5J4ds3SaZzPX+kYtbcaRMaVrPZHi/M+j/ANEt8nmsLanKf1L42HPrYWSrb1q1tHC154TMdUbuvV16usRpLMzy7Upx+ykAy6gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMTwcK9OXIvHwc9flNs3CtiZfGiIz1KRr83aI0jE06pjjPRPa7sjfDriVmt6xato0mJjWJgSY5eJ5s2cDMTXTWNXoXlJ6GuT218a2Y2fbF2Xj3mZtGBEWwpn/AATw+Ew/OR6Bsatt3KLD0/g5186xLE05cljNREfdlOM3afu4c/g7PlPQblKe2bdzeJ7sHApTx1fZy3ob5K4UR89G0MxPT85mpiJ+FYhr6Y/k8/zmMeeGHp75hXbMYsTvxMOvbaHpvLejPkblpiabBy9568a1sTzTL7OU5NbDydIrldj5DCiJ1j1ctTj+CfTUYoeTcLDzWYtEYMYuJM9GHh2t4Q+pk+SPKTPzH0bYu1MSOuctNY/G2j1hh4WHhxph0rSI6KxonofUrGOHmzK+iLldmNJvksHAienGzdd3wrq+tgehDbl8PXGz+zMK37sTiX/PSHfdINE5X4hxPKegzGnT6Xt7Cr1xgZTXzWfYynoR2Lh6fStq7SxZ13xT1MOJ/wDzM/m6poaIvzD8Jl/RJyQwdPnMjj5jT++zV58Jh93KcjOTOUy/0fA2Fs+MKZ1mLYFbzPbM6zL74Lw08vsvZ+WiIy2RyuFEcIw8GtfCG16scOjqSBWNBkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB//Z" alt="">
+        </div>
+        <div class="detail-info">
+          <div class="detail-store-row" id="detailStore"></div>
+          <h2 class="detail-name" id="detailName"></h2>
+          <div class="detail-price-row">
+            <span class="detail-was" id="detailWas"></span>
+            <span class="detail-now" id="detailNow"></span>
+            <span class="detail-off" id="detailOff"></span>
+          </div>
+          <p class="detail-save" id="detailSave"></p>
+          <p class="detail-note">Precio verificado en la tienda. Puede cambiar o agotarse en cualquier momento: confírmalo en la tienda oficial antes de pagar.</p>
+        </div>
+      </div>
+      <h3 class="detail-specs-title">Especificaciones</h3>
+      <ul class="detail-specs" id="detailSpecs"></ul>
+      <div class="ad detail-ad" data-ad-slot="detail" role="complementary" aria-label="Espacio publicitario">
+        <span class="ad-label">Publicidad</span>
+        <div class="detail-ad-slot" id="detailAdSlot"></div>
+      </div>
+    </div>
+    <div class="detail-actions">
+      <a class="btn btn-deal detail-go" id="detailGoBtn" href="#" target="_blank" rel="noopener sponsored">👉 Ir a la tienda oficial</a>
+      <button type="button" class="btn detail-back" id="detailBackBtn">← Regresar a las ofertas</button>
+    </div>
+  </section>
+</div>
 
 <script>
 (function(){
@@ -3941,6 +4081,137 @@ atOptions = {
   }
   tabFromHash();
   window.addEventListener("hashchange", tabFromHash);
+
+
+  /* ---------- Ventana de detalle del producto ----------
+     «Ver detalles» (o tocar la foto o el nombre) abre la ventana casi a
+     pantalla completa con las especificaciones completas y un anuncio;
+     desde ahí se va a la tienda oficial o se regresa a las ofertas,
+     sin perder la posición ni los filtros. */
+  var detailBackdrop = $("detailBackdrop"),
+      detailPanel = $("detailPanel"),
+      detailScroll = $("detailScroll"),
+      detailLastFocus = null,
+      detailAdLoaded = false,
+      detailClosing = false;
+
+  function money(n){
+    var opts = (n % 1 === 0) ? { maximumFractionDigits: 0 } : { minimumFractionDigits: 2, maximumFractionDigits: 2 };
+    return "$" + n.toLocaleString("es-MX", opts);
+  }
+
+  /* El anuncio de la ventana se carga la primera vez que se abre,
+     para que solo cuente cuando alguien de verdad la ve. */
+  function loadDetailAd(){
+    if(detailAdLoaded) return;
+    detailAdLoaded = true;
+    window.atOptions = {
+      'key' : '0da9ad84b333d93ab7ccb0b196017eb4',
+      'format' : 'iframe',
+      'height' : 250,
+      'width' : 300,
+      'params' : {}
+    };
+    var s = document.createElement("script");
+    s.setAttribute("data-cfasync", "false");
+    s.src = "https://bauval.org/22/0da9ad84b333d93ab7ccb0b196017eb4";
+    $("detailAdSlot").appendChild(s);
+  }
+
+  function openDetail(card, trigger){
+    var link = card.querySelector(".detail-open");
+    var img = card.querySelector(".card-media img");
+    var badge = card.querySelector(".off-badge-media");
+    var store = card.querySelector(".store");
+    var title = card.querySelector("h3");
+    var was = card.querySelector(".was");
+    var now = card.querySelector(".now");
+    var off = parseFloat(card.getAttribute("data-off")) || 0;
+    var save = parseFloat(card.getAttribute("data-save")) || 0;
+
+    detailPanel.setAttribute("data-store", card.getAttribute("data-store") || "");
+    var detailImg = $("detailImg");
+    detailImg.src = img ? img.getAttribute("src") : "";
+    detailImg.alt = img ? (img.getAttribute("alt") || "") : "";
+    $("detailBadge").textContent = badge ? badge.textContent : ("-" + off + "%");
+    var storeBox = $("detailStore");
+    storeBox.innerHTML = "";
+    if(store){
+      var pill = store.cloneNode(true);
+      pill.classList.add("store-lg");
+      storeBox.appendChild(pill);
+    }
+    $("detailName").textContent = title ? title.textContent : "";
+    $("detailWas").textContent = was ? was.textContent : "";
+    $("detailNow").textContent = now ? now.textContent : "";
+    $("detailOff").textContent = off + "% OFF";
+    $("detailSave").textContent = "Te ahorras " + money(save);
+    var specsBox = $("detailSpecs");
+    specsBox.innerHTML = "";
+    Array.prototype.forEach.call(card.querySelectorAll(".specs li"), function(li){
+      specsBox.appendChild(li.cloneNode(true));
+    });
+    $("detailGoBtn").href = link ? link.href : "#";
+
+    detailLastFocus = trigger || document.activeElement;
+    detailClosing = false;
+    detailBackdrop.classList.remove("closing");
+    detailBackdrop.hidden = false;
+    document.body.style.overflow = "hidden";
+    detailScroll.scrollTop = 0;
+    loadDetailAd();
+    $("detailCloseBtn").focus({ preventScroll: true });
+  }
+
+  function closeDetail(){
+    if(detailBackdrop.hidden || detailClosing) return;
+    detailClosing = true;
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function finish(){
+      detailBackdrop.hidden = true;
+      detailBackdrop.classList.remove("closing");
+      document.body.style.overflow = "";
+      detailClosing = false;
+      if(detailLastFocus && document.contains(detailLastFocus)){
+        try { detailLastFocus.focus({ preventScroll: true }); } catch(e) { detailLastFocus.focus(); }
+      }
+    }
+    if(reduced){ finish(); return; }
+    detailBackdrop.classList.add("closing");
+    setTimeout(finish, 200);
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll("#offersGrid .card"), function(card){
+    var link = card.querySelector(".detail-open");
+    if(link){
+      link.addEventListener("click", function(ev){
+        ev.preventDefault();
+        openDetail(card, link);
+      });
+    }
+    var media = card.querySelector(".card-media");
+    if(media) media.addEventListener("click", function(){ openDetail(card, link); });
+    var title = card.querySelector("h3");
+    if(title) title.addEventListener("click", function(){ openDetail(card, link); });
+  });
+
+  $("detailCloseBtn").addEventListener("click", closeDetail);
+  $("detailBackBtn").addEventListener("click", closeDetail);
+  detailBackdrop.addEventListener("click", function(ev){
+    if(ev.target === detailBackdrop) closeDetail();
+  });
+  document.addEventListener("keydown", function(ev){
+    if(detailBackdrop.hidden) return;
+    if(ev.key === "Escape"){ closeDetail(); return; }
+    if(ev.key !== "Tab") return;
+    /* Mantener el foco dentro de la ventana mientras está abierta */
+    var focusables = Array.prototype.slice.call(
+      detailPanel.querySelectorAll("a[href], button:not([disabled])"));
+    if(!focusables.length) return;
+    var first = focusables[0], last = focusables[focusables.length - 1];
+    if(ev.shiftKey && document.activeElement === first){ ev.preventDefault(); last.focus(); }
+    else if(!ev.shiftKey && document.activeElement === last){ ev.preventDefault(); first.focus(); }
+  });
 
 })();
 </script>
